@@ -51,10 +51,13 @@ VOICES = ["lessac", "melina"]
 ANKI_VOICE = "lessac"  # Anki cards carry one voice; the app lets you switch
 
 
+NO_AUDIO = False   # set while building tables that get no audio (the Unit 5 verbs in the verb picker)
+
+
 def audio(text, slow=False):
     """Register text for TTS; return its voice-independent clip key, or None if there is no Greek."""
     say = speakable(text)
-    if not GREEK.search(say):
+    if NO_AUDIO or not GREEK.search(say):
         return None
     key = hashlib.sha1((say + ("|slow" if slow else "")).encode()).hexdigest()[:12]
     _audio_jobs[key] = {"key": key, "text": say, "slow": slow}
@@ -750,6 +753,19 @@ for parts, gloss, src in vocab_verbs():
     VERB_VARIANTS[lemma] = {t["vid"]: t for t in tables}
     VERB_VARIANTS[lemma]["w8:head"] = {"type": "heading", "title": f"Verbs: every form of {lemma} so far", "vid": "w8:head"}
     VERB_CHOICES.append({"lemma": lemma, "gloss": gloss, "src": src})
+
+# Unit 5 verbs: only the Week 12 passive tables, and no audio
+NO_AUDIO = True
+for head, gloss, pos, src in VOCAB["w12"]:
+    parts = [nfc(p.strip()) for p in head.split(",")]
+    if not (pos.startswith("verb") and len(parts) == 6):
+        continue
+    lemma = parts[0]
+    tables, infs = conjugate.conjugate(parts, PARADIGMS["w12"], infinitive_templates("w12"), english_of(lemma))
+    ext = [(f"{lemma}: {t} infinitive {voice}", f, n) for t, voice, f, n in infs]
+    VERB_VARIANTS[lemma] = {t["vid"]: t for t in verb_review(tables, ext, title="passive", vid="w12")}
+    VERB_CHOICES.append({"lemma": lemma, "gloss": gloss, "src": src})
+NO_AUDIO = False
 
 # ---------------------------------------------------------------------------
 # Anki packaging

@@ -58315,6 +58315,2580 @@
     "title": "Verbs: every form of φυλάττω so far",
     "vid": "w8:head"
    }
+  },
+  "ἄρχω": {
+   "w12:0": {
+    "type": "verb",
+    "title": "ἄρχω: indicative passive",
+    "lemma": "ἄρχω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present",
+      "label": "present indicative passive",
+      "stem": "ἀρχ- (from Principal Part I)",
+      "source": "Hansen & Quinn, §43.1",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ἄρχ",
+        "end": "ομαι",
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "ἄρχ",
+          "end": "ῃ",
+          "audio": null
+         },
+         {
+          "stem": "ἄρχ",
+          "end": "ει",
+          "audio": null
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "εται",
+        "audio": null
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "όμεθα",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "εσθε",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "ονται",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I am being ruled, am ruled",
+       "you (sg.) are being ruled, are ruled",
+       "he/she/it is being ruled, is ruled",
+       "we are being ruled, are ruled",
+       "you (pl.) are being ruled, are ruled",
+       "they are being ruled, are ruled"
+      ]
+     },
+     {
+      "tense": "imperfect",
+      "label": "imperfect indicative passive",
+      "stem": "ἠρχ- (augment + present stem)",
+      "source": "Hansen & Quinn, §43.2",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ρχ",
+        "end": "όμην",
+        "audio": null,
+        "aug": "ἠ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "ου",
+        "audio": null,
+        "aug": "ἤ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "ετο",
+        "audio": null,
+        "aug": "ἤ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "όμεθα",
+        "audio": null,
+        "aug": "ἠ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "εσθε",
+        "audio": null,
+        "aug": "ἤ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "οντο",
+        "audio": null,
+        "aug": "ἤ"
+       }
+      ],
+      "trans": [
+       "I was being ruled, used to be ruled",
+       "you (sg.) were being ruled, used to be ruled",
+       "he/she/it was being ruled, used to be ruled",
+       "we were being ruled, used to be ruled",
+       "you (pl.) were being ruled, used to be ruled",
+       "they were being ruled, used to be ruled"
+      ]
+     },
+     {
+      "tense": "future",
+      "label": "future indicative passive",
+      "stem": "ἀρχθησ- (aorist passive stem + ησ)",
+      "source": "Hansen & Quinn, §43.10",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ἀρχ",
+        "end": "ομαι",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "ἀρχ",
+          "end": "ῃ",
+          "audio": null,
+          "sign": "θήσ"
+         },
+         {
+          "stem": "ἀρχ",
+          "end": "ει",
+          "audio": null,
+          "sign": "θήσ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "εται",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "όμεθα",
+        "audio": null,
+        "sign": "θησ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "εσθε",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ονται",
+        "audio": null,
+        "sign": "θήσ"
+       }
+      ],
+      "trans": [
+       "I shall be ruled",
+       "you (sg.) will be ruled",
+       "he/she/it will be ruled",
+       "we shall be ruled",
+       "you (pl.) will be ruled",
+       "they will be ruled"
+      ]
+     },
+     {
+      "tense": "aorist",
+      "label": "aorist indicative passive",
+      "stem": "ἠρχθ- (from Principal Part VI)",
+      "source": "Hansen & Quinn, §43.6",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ρχ",
+        "end": "ην",
+        "audio": null,
+        "aug": "ἤ",
+        "sign": "θ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "ης",
+        "audio": null,
+        "aug": "ἤ",
+        "sign": "θ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "η",
+        "audio": null,
+        "aug": "ἤ",
+        "sign": "θ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "ημεν",
+        "audio": null,
+        "aug": "ἤ",
+        "sign": "θ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "ητε",
+        "audio": null,
+        "aug": "ἤ",
+        "sign": "θ"
+       },
+       {
+        "stem": "ρχ",
+        "end": "ησαν",
+        "audio": null,
+        "aug": "ἤ",
+        "sign": "θ"
+       }
+      ],
+      "trans": [
+       "I was ruled",
+       "you (sg.) were ruled",
+       "he/she/it was ruled",
+       "we were ruled",
+       "you (pl.) were ruled",
+       "they were ruled"
+      ]
+     },
+     {
+      "tense": "perfect",
+      "label": "perfect indicative passive",
+      "stem": "ἠρ- (from Principal Part V)",
+      "source": "Hansen & Quinn, §43.11",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ρ",
+        "end": "γμαι",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "ρ",
+        "end": "ξαι",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "ρ",
+        "end": "κται",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "ρ",
+        "end": "γμεθα",
+        "audio": null,
+        "aug": "ἤ"
+       },
+       {
+        "stem": "ρ",
+        "end": "χθε",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I have been ruled",
+       "you (sg.) have been ruled",
+       "he/she/it has been ruled",
+       "we have been ruled",
+       "you (pl.) have been ruled",
+       "compound form (H&Q Appendix)"
+      ]
+     },
+     {
+      "tense": "pluperfect",
+      "label": "pluperfect indicative passive",
+      "stem": "ἠρ- (augment + perfect passive stem)",
+      "source": "Hansen & Quinn, §43.12",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ρ",
+        "end": "γμην",
+        "audio": null,
+        "aug": "ἤ"
+       },
+       {
+        "stem": "ρ",
+        "end": "ξο",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "ρ",
+        "end": "κτο",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "ρ",
+        "end": "γμεθα",
+        "audio": null,
+        "aug": "ἤ"
+       },
+       {
+        "stem": "ρ",
+        "end": "χθε",
+        "audio": null,
+        "aug": "ἦ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I had been ruled",
+       "you (sg.) had been ruled",
+       "he/she/it had been ruled",
+       "we had been ruled",
+       "you (pl.) had been ruled",
+       "compound form (H&Q Appendix)"
+      ]
+     }
+    ],
+    "extras": [
+     {
+      "label": "ἄρχω: present infinitive passive",
+      "greek": "ἄρχεσθαι",
+      "note": "to be ruled, to be being ruled (progressive/repeated aspect)",
+      "audio": null
+     },
+     {
+      "label": "ἄρχω: aorist infinitive passive",
+      "greek": "ἀρχθῆναι",
+      "note": "to be ruled (simple aspect); the syllable before -ναι is always accented",
+      "audio": null
+     },
+     {
+      "label": "ἄρχω: perfect infinitive passive",
+      "greek": "ἦρχθαι",
+      "note": "to have been ruled (completed aspect); always accented on the penult",
+      "audio": null
+     }
+    ],
+    "vid": "w12:0"
+   },
+   "w12:1": {
+    "type": "verb",
+    "title": "ἄρχω: subjunctive & optative passive",
+    "lemma": "ἄρχω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present subjunctive",
+      "label": "present subjunctive passive",
+      "stem": "ἀρχ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.3",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ἄρχ",
+        "end": "ωμαι",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "ῃ",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "ηται",
+        "audio": null
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ώμεθα",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "ησθε",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "ωνται",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist subjunctive",
+      "label": "aorist subjunctive passive",
+      "stem": "ἀρχθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.7",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ἀρχ",
+        "end": "ῶ",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ῇς",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ῇ",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ῶμεν",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ῆτε",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "ῶσι(ν)",
+        "audio": null,
+        "sign": "θ"
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "present optative",
+      "label": "present optative passive",
+      "stem": "ἀρχ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.4",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ἀρχ",
+        "end": "οίμην",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "οιο",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "οιτο",
+        "audio": null
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "οίμεθα",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "οισθε",
+        "audio": null
+       },
+       {
+        "stem": "ἄρχ",
+        "end": "οιντο",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist optative",
+      "label": "aorist optative passive",
+      "stem": "ἀρχθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.8",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "ἀρχ",
+        "end": "είην",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "είης",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "ἀρχ",
+        "end": "είη",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "ἀρχ",
+          "end": "εῖμεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "ἀρχ",
+          "end": "είημεν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "ἀρχ",
+          "end": "εῖτε",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "ἀρχ",
+          "end": "είητε",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "ἀρχ",
+          "end": "εῖεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "ἀρχ",
+          "end": "είησαν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       }
+      ],
+      "trans": null
+     }
+    ],
+    "extras": [],
+    "vid": "w12:1"
+   }
+  },
+  "βλάπτω": {
+   "w12:0": {
+    "type": "verb",
+    "title": "βλάπτω: indicative passive",
+    "lemma": "βλάπτω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present",
+      "label": "present indicative passive",
+      "stem": "βλαπτ- (from Principal Part I)",
+      "source": "Hansen & Quinn, §43.1",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλάπτ",
+        "end": "ομαι",
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλάπτ",
+          "end": "ῃ",
+          "audio": null
+         },
+         {
+          "stem": "βλάπτ",
+          "end": "ει",
+          "audio": null
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "εται",
+        "audio": null
+       },
+       {
+        "stem": "βλαπτ",
+        "end": "όμεθα",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "εσθε",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ονται",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I am being harmed, am harmed",
+       "you (sg.) are being harmed, are harmed",
+       "he/she/it is being harmed, is harmed",
+       "we are being harmed, are harmed",
+       "you (pl.) are being harmed, are harmed",
+       "they are being harmed, are harmed"
+      ]
+     },
+     {
+      "tense": "imperfect",
+      "label": "imperfect indicative passive",
+      "stem": "ἐβλαπτ- (augment + present stem)",
+      "source": "Hansen & Quinn, §43.2",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλαπτ",
+        "end": "όμην",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ου",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ετο",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "βλαπτ",
+        "end": "όμεθα",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "εσθε",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "οντο",
+        "audio": null,
+        "aug": "ἐ"
+       }
+      ],
+      "trans": [
+       "I was being harmed, used to be harmed",
+       "you (sg.) were being harmed, used to be harmed",
+       "he/she/it was being harmed, used to be harmed",
+       "we were being harmed, used to be harmed",
+       "you (pl.) were being harmed, used to be harmed",
+       "they were being harmed, used to be harmed"
+      ]
+     },
+     {
+      "tense": "future",
+      "label": "future indicative passive",
+      "stem": "βλαβησ- (aorist passive stem + ησ)",
+      "source": "Hansen & Quinn, §43.10",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλαβ",
+        "end": "ομαι",
+        "audio": null,
+        "sign": "ήσ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῃ",
+          "audio": null,
+          "sign": "ήσ"
+         },
+         {
+          "stem": "βλαβ",
+          "end": "ει",
+          "audio": null,
+          "sign": "ήσ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "βλαβ",
+        "end": "εται",
+        "audio": null,
+        "sign": "ήσ"
+       },
+       {
+        "stem": "βλαβ",
+        "end": "όμεθα",
+        "audio": null,
+        "sign": "ησ"
+       },
+       {
+        "stem": "βλαβ",
+        "end": "εσθε",
+        "audio": null,
+        "sign": "ήσ"
+       },
+       {
+        "stem": "βλαβ",
+        "end": "ονται",
+        "audio": null,
+        "sign": "ήσ"
+       }
+      ],
+      "trans": [
+       "I shall be harmed",
+       "you (sg.) will be harmed",
+       "he/she/it will be harmed",
+       "we shall be harmed",
+       "you (pl.) will be harmed",
+       "they will be harmed"
+      ]
+     },
+     {
+      "tense": "aorist",
+      "label": "aorist indicative passive",
+      "stem": "ἐβλαβ- / ἐβλαφθ- (from Principal Part VI)",
+      "source": "Hansen & Quinn, §43.6",
+      "recite": null,
+      "forms": [
+       {
+        "alts": [
+         {
+          "stem": "βλάβ",
+          "end": "ην",
+          "audio": null,
+          "aug": "ἐ"
+         },
+         {
+          "stem": "βλάφ",
+          "end": "ην",
+          "audio": null,
+          "aug": "ἐ",
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλάβ",
+          "end": "ης",
+          "audio": null,
+          "aug": "ἐ"
+         },
+         {
+          "stem": "βλάφ",
+          "end": "ης",
+          "audio": null,
+          "aug": "ἐ",
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλάβ",
+          "end": "η",
+          "audio": null,
+          "aug": "ἐ"
+         },
+         {
+          "stem": "βλάφ",
+          "end": "η",
+          "audio": null,
+          "aug": "ἐ",
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλάβ",
+          "end": "ημεν",
+          "audio": null,
+          "aug": "ἐ"
+         },
+         {
+          "stem": "βλάφ",
+          "end": "ημεν",
+          "audio": null,
+          "aug": "ἐ",
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλάβ",
+          "end": "ητε",
+          "audio": null,
+          "aug": "ἐ"
+         },
+         {
+          "stem": "βλάφ",
+          "end": "ητε",
+          "audio": null,
+          "aug": "ἐ",
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλάβ",
+          "end": "ησαν",
+          "audio": null,
+          "aug": "ἐ"
+         },
+         {
+          "stem": "βλάφ",
+          "end": "ησαν",
+          "audio": null,
+          "aug": "ἐ",
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I was harmed",
+       "you (sg.) were harmed",
+       "he/she/it was harmed",
+       "we were harmed",
+       "you (pl.) were harmed",
+       "they were harmed"
+      ]
+     },
+     {
+      "tense": "perfect",
+      "label": "perfect indicative passive",
+      "stem": "βεβλα- (from Principal Part V)",
+      "source": "Hansen & Quinn, §43.11",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλα",
+        "end": "μμαι",
+        "audio": null,
+        "aug": "βέ"
+       },
+       {
+        "stem": "βλα",
+        "end": "ψαι",
+        "audio": null,
+        "aug": "βέ"
+       },
+       {
+        "stem": "βλα",
+        "end": "πται",
+        "audio": null,
+        "aug": "βέ"
+       },
+       {
+        "stem": "βλά",
+        "end": "μμεθα",
+        "audio": null,
+        "aug": "βε"
+       },
+       {
+        "stem": "βλα",
+        "end": "φθε",
+        "audio": null,
+        "aug": "βέ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I have been harmed",
+       "you (sg.) have been harmed",
+       "he/she/it has been harmed",
+       "we have been harmed",
+       "you (pl.) have been harmed",
+       "compound form (H&Q Appendix)"
+      ]
+     },
+     {
+      "tense": "pluperfect",
+      "label": "pluperfect indicative passive",
+      "stem": "ἐβεβλα- (augment + perfect passive stem)",
+      "source": "Hansen & Quinn, §43.12",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλά",
+        "end": "μμην",
+        "audio": null,
+        "aug": "ἐβε"
+       },
+       {
+        "stem": "βλα",
+        "end": "ψο",
+        "audio": null,
+        "aug": "ἐβέ"
+       },
+       {
+        "stem": "βλα",
+        "end": "πτο",
+        "audio": null,
+        "aug": "ἐβέ"
+       },
+       {
+        "stem": "βλά",
+        "end": "μμεθα",
+        "audio": null,
+        "aug": "ἐβε"
+       },
+       {
+        "stem": "βλα",
+        "end": "φθε",
+        "audio": null,
+        "aug": "ἐβέ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I had been harmed",
+       "you (sg.) had been harmed",
+       "he/she/it had been harmed",
+       "we had been harmed",
+       "you (pl.) had been harmed",
+       "compound form (H&Q Appendix)"
+      ]
+     }
+    ],
+    "extras": [
+     {
+      "label": "βλάπτω: present infinitive passive",
+      "greek": "βλάπτεσθαι",
+      "note": "to be harmed, to be being harmed (progressive/repeated aspect)",
+      "audio": null
+     },
+     {
+      "label": "βλάπτω: aorist infinitive passive",
+      "greek": "βλαβῆναι / βλαφθῆναι",
+      "note": "to be harmed (simple aspect); the syllable before -ναι is always accented",
+      "audio": null
+     },
+     {
+      "label": "βλάπτω: perfect infinitive passive",
+      "greek": "βεβλάφθαι",
+      "note": "to have been harmed (completed aspect); always accented on the penult",
+      "audio": null
+     }
+    ],
+    "vid": "w12:0"
+   },
+   "w12:1": {
+    "type": "verb",
+    "title": "βλάπτω: subjunctive & optative passive",
+    "lemma": "βλάπτω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present subjunctive",
+      "label": "present subjunctive passive",
+      "stem": "βλαπτ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.3",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλάπτ",
+        "end": "ωμαι",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ῃ",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ηται",
+        "audio": null
+       },
+       {
+        "stem": "βλαπτ",
+        "end": "ώμεθα",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ησθε",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "ωνται",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist subjunctive",
+      "label": "aorist subjunctive passive",
+      "stem": "βλαβ- / βλαφθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.7",
+      "recite": null,
+      "forms": [
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῶ",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "ῶ",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῇς",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "ῇς",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῇ",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "ῇ",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῶμεν",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "ῶμεν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῆτε",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "ῆτε",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "ῶσι(ν)",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "ῶσι(ν)",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "present optative",
+      "label": "present optative passive",
+      "stem": "βλαπτ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.4",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "βλαπτ",
+        "end": "οίμην",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "οιο",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "οιτο",
+        "audio": null
+       },
+       {
+        "stem": "βλαπτ",
+        "end": "οίμεθα",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "οισθε",
+        "audio": null
+       },
+       {
+        "stem": "βλάπτ",
+        "end": "οιντο",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist optative",
+      "label": "aorist optative passive",
+      "stem": "βλαβ- / βλαφθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.8",
+      "recite": null,
+      "forms": [
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "είην",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "είην",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "είης",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "είης",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "είη",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "είη",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "εῖμεν",
+          "audio": null
+         },
+         {
+          "stem": "βλαβ",
+          "end": "είημεν",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "εῖμεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "βλαφ",
+          "end": "είημεν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "εῖτε",
+          "audio": null
+         },
+         {
+          "stem": "βλαβ",
+          "end": "είητε",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "εῖτε",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "βλαφ",
+          "end": "είητε",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "βλαβ",
+          "end": "εῖεν",
+          "audio": null
+         },
+         {
+          "stem": "βλαβ",
+          "end": "είησαν",
+          "audio": null
+         },
+         {
+          "stem": "βλαφ",
+          "end": "εῖεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "βλαφ",
+          "end": "είησαν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       }
+      ],
+      "trans": null
+     }
+    ],
+    "extras": [],
+    "vid": "w12:1"
+   }
+  },
+  "πείθω": {
+   "w12:0": {
+    "type": "verb",
+    "title": "πείθω: indicative passive",
+    "lemma": "πείθω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present",
+      "label": "present indicative passive",
+      "stem": "πειθ- (from Principal Part I)",
+      "source": "Hansen & Quinn, §43.1",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πείθ",
+        "end": "ομαι",
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "πείθ",
+          "end": "ῃ",
+          "audio": null
+         },
+         {
+          "stem": "πείθ",
+          "end": "ει",
+          "audio": null
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "εται",
+        "audio": null
+       },
+       {
+        "stem": "πειθ",
+        "end": "όμεθα",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "εσθε",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "ονται",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I am being persuaded, am persuaded",
+       "you (sg.) are being persuaded, are persuaded",
+       "he/she/it is being persuaded, is persuaded",
+       "we are being persuaded, are persuaded",
+       "you (pl.) are being persuaded, are persuaded",
+       "they are being persuaded, are persuaded"
+      ]
+     },
+     {
+      "tense": "imperfect",
+      "label": "imperfect indicative passive",
+      "stem": "ἐπειθ- (augment + present stem)",
+      "source": "Hansen & Quinn, §43.2",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πειθ",
+        "end": "όμην",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πείθ",
+        "end": "ου",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πείθ",
+        "end": "ετο",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πειθ",
+        "end": "όμεθα",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πείθ",
+        "end": "εσθε",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πείθ",
+        "end": "οντο",
+        "audio": null,
+        "aug": "ἐ"
+       }
+      ],
+      "trans": [
+       "I was being persuaded, used to be persuaded",
+       "you (sg.) were being persuaded, used to be persuaded",
+       "he/she/it was being persuaded, used to be persuaded",
+       "we were being persuaded, used to be persuaded",
+       "you (pl.) were being persuaded, used to be persuaded",
+       "they were being persuaded, used to be persuaded"
+      ]
+     },
+     {
+      "tense": "future",
+      "label": "future indicative passive",
+      "stem": "πεισθησ- (aorist passive stem + ησ)",
+      "source": "Hansen & Quinn, §43.10",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πεισ",
+        "end": "ομαι",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "πεισ",
+          "end": "ῃ",
+          "audio": null,
+          "sign": "θήσ"
+         },
+         {
+          "stem": "πεισ",
+          "end": "ει",
+          "audio": null,
+          "sign": "θήσ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "πεισ",
+        "end": "εται",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "όμεθα",
+        "audio": null,
+        "sign": "θησ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "εσθε",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "ονται",
+        "audio": null,
+        "sign": "θήσ"
+       }
+      ],
+      "trans": [
+       "I shall be persuaded",
+       "you (sg.) will be persuaded",
+       "he/she/it will be persuaded",
+       "we shall be persuaded",
+       "you (pl.) will be persuaded",
+       "they will be persuaded"
+      ]
+     },
+     {
+      "tense": "aorist",
+      "label": "aorist indicative passive",
+      "stem": "ἐπεισθ- (from Principal Part VI)",
+      "source": "Hansen & Quinn, §43.6",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πείσ",
+        "end": "ην",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πείσ",
+        "end": "ης",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πείσ",
+        "end": "η",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πείσ",
+        "end": "ημεν",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πείσ",
+        "end": "ητε",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πείσ",
+        "end": "ησαν",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       }
+      ],
+      "trans": [
+       "I was persuaded",
+       "you (sg.) were persuaded",
+       "he/she/it was persuaded",
+       "we were persuaded",
+       "you (pl.) were persuaded",
+       "they were persuaded"
+      ]
+     },
+     {
+      "tense": "perfect",
+      "label": "perfect indicative passive",
+      "stem": "πεπει- (from Principal Part V)",
+      "source": "Hansen & Quinn, §43.11",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πει",
+        "end": "σμαι",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "πει",
+        "end": "σαι",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "πει",
+        "end": "σται",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "πεί",
+        "end": "σμεθα",
+        "audio": null,
+        "aug": "πε"
+       },
+       {
+        "stem": "πει",
+        "end": "σθε",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I have been persuaded",
+       "you (sg.) have been persuaded",
+       "he/she/it has been persuaded",
+       "we have been persuaded",
+       "you (pl.) have been persuaded",
+       "compound form (H&Q Appendix)"
+      ]
+     },
+     {
+      "tense": "pluperfect",
+      "label": "pluperfect indicative passive",
+      "stem": "ἐπεπει- (augment + perfect passive stem)",
+      "source": "Hansen & Quinn, §43.12",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πεί",
+        "end": "σμην",
+        "audio": null,
+        "aug": "ἐπε"
+       },
+       {
+        "stem": "πει",
+        "end": "σο",
+        "audio": null,
+        "aug": "ἐπέ"
+       },
+       {
+        "stem": "πει",
+        "end": "στο",
+        "audio": null,
+        "aug": "ἐπέ"
+       },
+       {
+        "stem": "πεί",
+        "end": "σμεθα",
+        "audio": null,
+        "aug": "ἐπε"
+       },
+       {
+        "stem": "πει",
+        "end": "σθε",
+        "audio": null,
+        "aug": "ἐπέ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I had been persuaded",
+       "you (sg.) had been persuaded",
+       "he/she/it had been persuaded",
+       "we had been persuaded",
+       "you (pl.) had been persuaded",
+       "compound form (H&Q Appendix)"
+      ]
+     }
+    ],
+    "extras": [
+     {
+      "label": "πείθω: present infinitive passive",
+      "greek": "πείθεσθαι",
+      "note": "to be persuaded, to be being persuaded (progressive/repeated aspect)",
+      "audio": null
+     },
+     {
+      "label": "πείθω: aorist infinitive passive",
+      "greek": "πεισθῆναι",
+      "note": "to be persuaded (simple aspect); the syllable before -ναι is always accented",
+      "audio": null
+     },
+     {
+      "label": "πείθω: perfect infinitive passive",
+      "greek": "πεπεῖσθαι",
+      "note": "to have been persuaded (completed aspect); always accented on the penult",
+      "audio": null
+     }
+    ],
+    "vid": "w12:0"
+   },
+   "w12:1": {
+    "type": "verb",
+    "title": "πείθω: subjunctive & optative passive",
+    "lemma": "πείθω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present subjunctive",
+      "label": "present subjunctive passive",
+      "stem": "πειθ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.3",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πείθ",
+        "end": "ωμαι",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "ῃ",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "ηται",
+        "audio": null
+       },
+       {
+        "stem": "πειθ",
+        "end": "ώμεθα",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "ησθε",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "ωνται",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist subjunctive",
+      "label": "aorist subjunctive passive",
+      "stem": "πεισθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.7",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πεισ",
+        "end": "ῶ",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "ῇς",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "ῇ",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "ῶμεν",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "ῆτε",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "ῶσι(ν)",
+        "audio": null,
+        "sign": "θ"
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "present optative",
+      "label": "present optative passive",
+      "stem": "πειθ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.4",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πειθ",
+        "end": "οίμην",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "οιο",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "οιτο",
+        "audio": null
+       },
+       {
+        "stem": "πειθ",
+        "end": "οίμεθα",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "οισθε",
+        "audio": null
+       },
+       {
+        "stem": "πείθ",
+        "end": "οιντο",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist optative",
+      "label": "aorist optative passive",
+      "stem": "πεισθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.8",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πεισ",
+        "end": "είην",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "είης",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πεισ",
+        "end": "είη",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "πεισ",
+          "end": "εῖμεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "πεισ",
+          "end": "είημεν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "πεισ",
+          "end": "εῖτε",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "πεισ",
+          "end": "είητε",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "πεισ",
+          "end": "εῖεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "πεισ",
+          "end": "είησαν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       }
+      ],
+      "trans": null
+     }
+    ],
+    "extras": [],
+    "vid": "w12:1"
+   }
+  },
+  "πρᾱ́ττω": {
+   "w12:0": {
+    "type": "verb",
+    "title": "πρᾱ́ττω: indicative passive",
+    "lemma": "πρᾱ́ττω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present",
+      "label": "present indicative passive",
+      "stem": "πρᾱττ- (from Principal Part I)",
+      "source": "Hansen & Quinn, §43.1",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ομαι",
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "πρᾱ́ττ",
+          "end": "ῃ",
+          "audio": null
+         },
+         {
+          "stem": "πρᾱ́ττ",
+          "end": "ει",
+          "audio": null
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "εται",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱττ",
+        "end": "όμεθα",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "εσθε",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ονται",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I am being done, am done",
+       "you (sg.) are being done, are done",
+       "he/she/it is being done, is done",
+       "we are being done, are done",
+       "you (pl.) are being done, are done",
+       "they are being done, are done"
+      ]
+     },
+     {
+      "tense": "imperfect",
+      "label": "imperfect indicative passive",
+      "stem": "ἐπρᾱττ- (augment + present stem)",
+      "source": "Hansen & Quinn, §43.2",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱττ",
+        "end": "όμην",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ου",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ετο",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πρᾱττ",
+        "end": "όμεθα",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "εσθε",
+        "audio": null,
+        "aug": "ἐ"
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "οντο",
+        "audio": null,
+        "aug": "ἐ"
+       }
+      ],
+      "trans": [
+       "I was being done, used to be done",
+       "you (sg.) were being done, used to be done",
+       "he/she/it was being done, used to be done",
+       "we were being done, used to be done",
+       "you (pl.) were being done, used to be done",
+       "they were being done, used to be done"
+      ]
+     },
+     {
+      "tense": "future",
+      "label": "future indicative passive",
+      "stem": "πρᾱχθησ- (aorist passive stem + ησ)",
+      "source": "Hansen & Quinn, §43.10",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱχ",
+        "end": "ομαι",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "πρᾱχ",
+          "end": "ῃ",
+          "audio": null,
+          "sign": "θήσ"
+         },
+         {
+          "stem": "πρᾱχ",
+          "end": "ει",
+          "audio": null,
+          "sign": "θήσ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "εται",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "όμεθα",
+        "audio": null,
+        "sign": "θησ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "εσθε",
+        "audio": null,
+        "sign": "θήσ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "ονται",
+        "audio": null,
+        "sign": "θήσ"
+       }
+      ],
+      "trans": [
+       "I shall be done",
+       "you (sg.) will be done",
+       "he/she/it will be done",
+       "we shall be done",
+       "you (pl.) will be done",
+       "they will be done"
+      ]
+     },
+     {
+      "tense": "aorist",
+      "label": "aorist indicative passive",
+      "stem": "ἐπρᾱχθ- (from Principal Part VI)",
+      "source": "Hansen & Quinn, §43.6",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱ́χ",
+        "end": "ην",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱ́χ",
+        "end": "ης",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱ́χ",
+        "end": "η",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱ́χ",
+        "end": "ημεν",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱ́χ",
+        "end": "ητε",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱ́χ",
+        "end": "ησαν",
+        "audio": null,
+        "aug": "ἐ",
+        "sign": "θ"
+       }
+      ],
+      "trans": [
+       "I was done",
+       "you (sg.) were done",
+       "he/she/it was done",
+       "we were done",
+       "you (pl.) were done",
+       "they were done"
+      ]
+     },
+     {
+      "tense": "perfect",
+      "label": "perfect indicative passive",
+      "stem": "πεπρᾱ- (from Principal Part V)",
+      "source": "Hansen & Quinn, §43.11",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱ",
+        "end": "γμαι",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "πρᾱ",
+        "end": "ξαι",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "πρᾱ",
+        "end": "κται",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "πρᾱ́",
+        "end": "γμεθα",
+        "audio": null,
+        "aug": "πε"
+       },
+       {
+        "stem": "πρᾱ",
+        "end": "χθε",
+        "audio": null,
+        "aug": "πέ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I have been done",
+       "you (sg.) have been done",
+       "he/she/it has been done",
+       "we have been done",
+       "you (pl.) have been done",
+       "compound form (H&Q Appendix)"
+      ]
+     },
+     {
+      "tense": "pluperfect",
+      "label": "pluperfect indicative passive",
+      "stem": "ἐπεπρᾱ- (augment + perfect passive stem)",
+      "source": "Hansen & Quinn, §43.12",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱ́",
+        "end": "γμην",
+        "audio": null,
+        "aug": "ἐπε"
+       },
+       {
+        "stem": "πρᾱ",
+        "end": "ξο",
+        "audio": null,
+        "aug": "ἐπέ"
+       },
+       {
+        "stem": "πρᾱ",
+        "end": "κτο",
+        "audio": null,
+        "aug": "ἐπέ"
+       },
+       {
+        "stem": "πρᾱ́",
+        "end": "γμεθα",
+        "audio": null,
+        "aug": "ἐπε"
+       },
+       {
+        "stem": "πρᾱ",
+        "end": "χθε",
+        "audio": null,
+        "aug": "ἐπέ"
+       },
+       {
+        "stem": "—",
+        "end": "",
+        "audio": null
+       }
+      ],
+      "trans": [
+       "I had been done",
+       "you (sg.) had been done",
+       "he/she/it had been done",
+       "we had been done",
+       "you (pl.) had been done",
+       "compound form (H&Q Appendix)"
+      ]
+     }
+    ],
+    "extras": [
+     {
+      "label": "πρᾱ́ττω: present infinitive passive",
+      "greek": "πρᾱ́ττεσθαι",
+      "note": "to be done, to be being done (progressive/repeated aspect)",
+      "audio": null
+     },
+     {
+      "label": "πρᾱ́ττω: aorist infinitive passive",
+      "greek": "πρᾱχθῆναι",
+      "note": "to be done (simple aspect); the syllable before -ναι is always accented",
+      "audio": null
+     },
+     {
+      "label": "πρᾱ́ττω: perfect infinitive passive",
+      "greek": "πεπρᾶχθαι",
+      "note": "to have been done (completed aspect); always accented on the penult",
+      "audio": null
+     }
+    ],
+    "vid": "w12:0"
+   },
+   "w12:1": {
+    "type": "verb",
+    "title": "πρᾱ́ττω: subjunctive & optative passive",
+    "lemma": "πρᾱ́ττω",
+    "slots": [
+     "1st sg.",
+     "2nd sg.",
+     "3rd sg.",
+     "1st pl.",
+     "2nd pl.",
+     "3rd pl."
+    ],
+    "tenses": [
+     {
+      "tense": "present subjunctive",
+      "label": "present subjunctive passive",
+      "stem": "πρᾱττ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.3",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ωμαι",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ῃ",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ηται",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱττ",
+        "end": "ώμεθα",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ησθε",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "ωνται",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist subjunctive",
+      "label": "aorist subjunctive passive",
+      "stem": "πρᾱχθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.7",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱχ",
+        "end": "ῶ",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "ῇς",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "ῇ",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "ῶμεν",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "ῆτε",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "ῶσι(ν)",
+        "audio": null,
+        "sign": "θ"
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "present optative",
+      "label": "present optative passive",
+      "stem": "πρᾱττ- (present tense stem)",
+      "source": "Hansen & Quinn, §43.4",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱττ",
+        "end": "οίμην",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "οιο",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "οιτο",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱττ",
+        "end": "οίμεθα",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "οισθε",
+        "audio": null
+       },
+       {
+        "stem": "πρᾱ́ττ",
+        "end": "οιντο",
+        "audio": null
+       }
+      ],
+      "trans": null
+     },
+     {
+      "tense": "aorist optative",
+      "label": "aorist optative passive",
+      "stem": "πρᾱχθ- (unaugmented aorist passive stem)",
+      "source": "Hansen & Quinn, §43.8",
+      "recite": null,
+      "forms": [
+       {
+        "stem": "πρᾱχ",
+        "end": "είην",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "είης",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "stem": "πρᾱχ",
+        "end": "είη",
+        "audio": null,
+        "sign": "θ"
+       },
+       {
+        "alts": [
+         {
+          "stem": "πρᾱχ",
+          "end": "εῖμεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "πρᾱχ",
+          "end": "είημεν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "πρᾱχ",
+          "end": "εῖτε",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "πρᾱχ",
+          "end": "είητε",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       },
+       {
+        "alts": [
+         {
+          "stem": "πρᾱχ",
+          "end": "εῖεν",
+          "audio": null,
+          "sign": "θ"
+         },
+         {
+          "stem": "πρᾱχ",
+          "end": "είησαν",
+          "audio": null,
+          "sign": "θ"
+         }
+        ],
+        "audio": null
+       }
+      ],
+      "trans": null
+     }
+    ],
+    "extras": [],
+    "vid": "w12:1"
+   }
   }
  },
  "verbChoices": [
@@ -58357,6 +60931,26 @@
    "lemma": "φυλάττω",
    "gloss": "guard",
    "src": "H&Q U3"
+  },
+  {
+   "lemma": "ἄρχω",
+   "gloss": "rule, command (+ gen.)",
+   "src": "H&Q U5"
+  },
+  {
+   "lemma": "βλάπτω",
+   "gloss": "hurt, harm",
+   "src": "H&Q U5"
+  },
+  {
+   "lemma": "πείθω",
+   "gloss": "persuade",
+   "src": "H&Q U5"
+  },
+  {
+   "lemma": "πρᾱ́ττω",
+   "gloss": "do; fare",
+   "src": "H&Q U5"
   }
  ]
 }

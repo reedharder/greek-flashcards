@@ -505,17 +505,20 @@ function vocabHtml(v) {
     <tbody>${v.entries.map(e => `<tr><td class="f">${sayBtn(e.audio, esc(e.head))}</td><td class="t">${esc(e.eng)}</td><td class="t" style="color:var(--muted)">${esc(e.pos)}</td></tr>`).join("")}</tbody>
     </table></div>${footnotes(v, ["entry", "parts", "case"])}</div>`;
 }
-function withVerb(t) { return (t.vid && prefs.verb !== BASE_VERB && VARIANTS[prefs.verb]?.[t.vid]) || t; }
+function withVerb(t, verb) { return (t.vid && verb !== BASE_VERB && VARIANTS[verb]?.[t.vid]) || t; }
 function renderReview(id, keepScroll) {
   session = null; currentReview = id;
   const r0 = REVIEW[id], w = WEEKS.find(x => x.id === id) || { label: r0.label, topic: r0.topic };
-  const r = { ...r0, tables: r0.tables.map(withVerb) };
-  const canSwap = r0.tables.some(t => t.vid) && VERB_CHOICES.length > 1;
+  // offer only the verbs this sheet has tables for (the Unit 5 verbs exist only on the Week 12 sheet)
+  const choices = VERB_CHOICES.filter(c => c.lemma === BASE_VERB || r0.tables.some(t => t.vid && VARIANTS[c.lemma]?.[t.vid]));
+  const verb = choices.some(c => c.lemma === prefs.verb) ? prefs.verb : BASE_VERB;
+  const r = { ...r0, tables: r0.tables.map(t => withVerb(t, verb)) };
+  const canSwap = r0.tables.some(t => t.vid) && choices.length > 1;
   const forms = r.tables.some(t => ["noun", "article", "verb", "synopsis"].includes(t.type));
   const v = $("#view");
   v.innerHTML = `<section class="review${prefs.quiz && forms ? " quiz" : ""}">
     <div class="review-head"><button class="btn small" id="back">← All weeks</button>
-      <span class="tools">${canSwap ? `<label class="label" for="verbpick">Verb</label><select id="verbpick" class="chip gk">${VERB_CHOICES.map(v => `<option value="${esc(v.lemma)}" ${prefs.verb === v.lemma ? "selected" : ""}>${esc(v.lemma)} · ${esc(v.gloss.split(";")[0])}</option>`).join("")}</select>` : ""}
+      <span class="tools">${canSwap ? `<label class="label" for="verbpick">Verb</label><select id="verbpick" class="chip gk">${choices.map(v => `<option value="${esc(v.lemma)}" ${verb === v.lemma ? "selected" : ""}>${esc(v.lemma)} · ${esc(v.gloss.split(";")[0])}</option>`).join("")}</select>` : ""}
       ${forms ? `<button class="chip" id="quiz" aria-pressed="${!!prefs.quiz}">Hide forms (tap to reveal)</button>` : ""}</span></div>
     <div><div class="label">${esc(w.label)} · review sheet</div><h2>${esc(w.topic)}</h2></div>
     <div class="tools">${forms ? `<span class="legend"><span><span class="end gk">ending</span></span><span><span class="mk">augment, reduplication, tense sign (σ, κ, θ)</span></span></span>` : ""}

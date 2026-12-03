@@ -650,6 +650,10 @@ VERB_ENGLISH = {
     "θῡ́ω": ("sacrifice", "sacrifices", "sacrificed", "sacrificed", "sacrificing"),
     "παύω": ("stop", "stops", "stopped", "stopped", "stopping"),
     "φυλάττω": ("guard", "guards", "guarded", "guarded", "guarding"),
+    "ἄρχω": ("rule", "rules", "ruled", "ruled", "ruling"),
+    "βλάπτω": ("harm", "harms", "harmed", "harmed", "harming"),
+    "πείθω": ("persuade", "persuades", "persuaded", "persuaded", "persuading"),
+    "πρᾱ́ττω": ("do", "does", "did", "done", "doing"),
 }
 
 

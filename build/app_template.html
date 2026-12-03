@@ -223,6 +223,7 @@ table.rv.mx thead th { white-space: normal; font-size: var(--s-xs); text-align: 
 (() => {
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const AUDIO = JSON.parse(document.getElementById("audio").textContent);   // Claude build: {voice: {key: [offset, length]}} into audio_<voice>.mp3
+const AUDIO_PARTS = JSON.parse("__AUDIOPARTS__" || "{}");   // Claude build: {voice: n}, the pack split as audio_<voice>_<i>.mp3
 const AUDIO_BASE = "__AUDIOBASE__";   // other builds serve each clip as <AUDIO_BASE><voice>_<key>.mp3
 const VARIANTS = DATA.verbVariants || {}, VERB_CHOICES = DATA.verbChoices || [];
 const BASE_VERB = VERB_CHOICES[0]?.lemma;
@@ -430,7 +431,7 @@ const NOTATION = [
   ["alts", /"alts"/, "παιδεύσαις / παιδεύσειας", "A slash separates alternative forms: both are used, with no difference in meaning, so learn both."],
   ["notrans", /"trans":null/, "no translation", "Subjunctive and optative forms carry no fixed translation: their meaning depends on the kind of clause they appear in (e.g. a purpose clause)."],
   ["psixi", /"sign":"[ψξ]"/, "ψ · ξ", "ψ and ξ contain the tense sign σ: π, β, φ + σ → ψ; κ, γ, χ (or ττ) + σ → ξ. They are marked in orange like σ."],
-  ["marks", /"aug"|"sign"/, "ἐ- · πε- · σ · κ", "Highlighting: the ending is blue. Orange marks the augment ἐ- (past indicative tenses), the perfect's reduplication πε-, and the tense signs σ (future, aorist) and κ (perfect active)."],
+  ["marks", /"aug"|"sign"/, "ἐ- · πε- · σ · κ · θ", "Highlighting: the ending is blue. Orange marks the augment ἐ- (past indicative tenses), the perfect's reduplication πε-, and the tense signs σ (future, aorist), κ (perfect active) and θ / θησ (aorist and future passive)."],
 ];
 const notesFor = obj => {
   const t = JSON.stringify(obj);   // macrons/breves are matched as combining marks, everything else precomposed
@@ -517,7 +518,7 @@ function renderReview(id, keepScroll) {
       <span class="tools">${canSwap ? `<label class="label" for="verbpick">Verb</label><select id="verbpick" class="chip gk">${VERB_CHOICES.map(v => `<option value="${esc(v.lemma)}" ${prefs.verb === v.lemma ? "selected" : ""}>${esc(v.lemma)} · ${esc(v.gloss.split(";")[0])}</option>`).join("")}</select>` : ""}
       ${forms ? `<button class="chip" id="quiz" aria-pressed="${!!prefs.quiz}">Hide forms (tap to reveal)</button>` : ""}</span></div>
     <div><div class="label">${esc(w.label)} · review sheet</div><h2>${esc(w.topic)}</h2></div>
-    <div class="tools">${forms ? `<span class="legend"><span><span class="end gk">ending</span></span><span><span class="mk">augment, reduplication, tense sign (σ, κ)</span></span></span>` : ""}
+    <div class="tools">${forms ? `<span class="legend"><span><span class="end gk">ending</span></span><span><span class="mk">augment, reduplication, tense sign (σ, κ, θ)</span></span></span>` : ""}
       <span>Tap a form to hear it · ▶ recites a whole column</span></div>
     ${r.tables.map(tableHtml).join("")}
     ${r.vocab.map(vocabHtml).join("")}
@@ -578,12 +579,20 @@ function next() {
   renderCard();
 }
 
-// Claude build: one mp3 pack per voice, fetched on first use; each clip becomes a data: URL on demand
+// Claude build: one mp3 pack per voice (split into parts to stay under the upload limit), fetched on first use and
+// joined; each clip becomes a data: URL on demand
 const packs = {}, packLoading = {}, dataUrls = {};
 function loadPack(voice) {
   if (packs[voice] || packLoading[voice] || !AUDIO[voice]) return;
-  packLoading[voice] = fetch(`audio_${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
-    .then(buf => { packs[voice] = new Uint8Array(buf); rerender(); })
+  const n = AUDIO_PARTS[voice] || 1;
+  const urls = AUDIO_PARTS[voice] ? Array.from({ length: n }, (_, i) => `audio_${voice}_${i}.mp3`) : [`audio_${voice}.mp3`];
+  packLoading[voice] = Promise.all(urls.map(u => fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))))
+    .then(bufs => {
+      const all = new Uint8Array(bufs.reduce((t, b) => t + b.byteLength, 0));
+      let at = 0;
+      for (const b of bufs) { all.set(new Uint8Array(b), at); at += b.byteLength; }
+      packs[voice] = all; rerender();
+    })
     .catch(() => { packLoading[voice] = null; });
 }
 function clipSrc(key) {

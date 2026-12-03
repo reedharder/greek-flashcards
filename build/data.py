@@ -20,6 +20,8 @@ WEEKS = [
      "reuse": ["w2-paradigms", "w3-article", "w4-paradigms", "w5-paideuo", "w7-paideuo", "w4-vocab", "w5-vocab", "w7-vocab"]},
     {"id": "w10", "num": 10, "label": "Week 10",
      "topic": "First declension concluded; adjectives of the first and second declensions; conditions"},
+    {"id": "w12", "num": 12, "label": "Week 12",
+     "topic": "The passive voice: every tense and mood so far; agent and means"},
 ]
 
 # ---------------------------------------------------------------------------
@@ -252,6 +254,88 @@ PARADIGMS["w10"] = [
                   [ADJ_M, ADJ_N], HQ38 + ".2, two endings", "adjective, two endings"),
 ]
 
+# Week 12: Hansen & Quinn Unit 5, the passive of every tense and mood so far (§43.1–13).
+# "voice" separates these from the active tables of the same tense. "accent": "ending" marks the tables whose
+# accent is fixed on the ending rather than recessive (H&Q §43.7–8); their endings carry the accent.
+P = "passive"
+PARADIGMS["w12"] = [
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "present", "voice": P, "label": "present indicative passive",
+     "group": "indicative passive", "source": "Hansen & Quinn, §43.1", "stem": "παιδευ- (from Principal Part I)",
+     "forms": ["παιδεύομαι", "παιδεύῃ / παιδεύει", "παιδεύεται", "παιδευόμεθα", "παιδεύεσθε", "παιδεύονται"],
+     "endings": ["-ομαι", "-ῃ / -ει", "-εται", "-ομεθα", "-εσθε", "-ονται"],
+     "trans": ["I am being educated, am educated (habitually)", "you (sg.) are being educated, are educated",
+               "he/she/it is being educated, is educated", "we are being educated, are educated",
+               "you (pl.) are being educated, are educated", "they are being educated, are educated"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "imperfect", "voice": P, "label": "imperfect indicative passive",
+     "group": "indicative passive", "source": "Hansen & Quinn, §43.2", "stem": "ἐπαιδευ- (augment + present stem)",
+     "prefix": "ἐ",
+     "forms": ["ἐπαιδευόμην", "ἐπαιδεύου", "ἐπαιδεύετο", "ἐπαιδευόμεθα", "ἐπαιδεύεσθε", "ἐπαιδεύοντο"],
+     "endings": ["-ομην", "-ου", "-ετο", "-ομεθα", "-εσθε", "-οντο"],
+     "trans": ["I was being educated, used to be educated", "you (sg.) were being educated, used to be educated",
+               "he/she/it was being educated, used to be educated", "we were being educated, used to be educated",
+               "you (pl.) were being educated, used to be educated", "they were being educated, used to be educated"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "future", "voice": P, "label": "future indicative passive",
+     "group": "indicative passive", "source": "Hansen & Quinn, §43.10",
+     "stem": "παιδευθησ- (aorist passive stem + ησ)", "sign": "θησ",
+     "forms": ["παιδευθήσομαι", "παιδευθήσῃ / παιδευθήσει", "παιδευθήσεται", "παιδευθησόμεθα", "παιδευθήσεσθε",
+               "παιδευθήσονται"],
+     "endings": ["-ομαι", "-ῃ / -ει", "-εται", "-ομεθα", "-εσθε", "-ονται"],
+     "trans": ["I shall be educated, shall be being educated", "you (sg.) will be educated", "he/she/it will be educated",
+               "we shall be educated", "you (pl.) will be educated", "they will be educated"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "aorist", "voice": P, "label": "aorist indicative passive",
+     "group": "indicative passive", "source": "Hansen & Quinn, §43.6",
+     "stem": "ἐπαιδευθ- (from Principal Part VI)", "prefix": "ἐ", "sign": "θ",
+     "forms": ["ἐπαιδεύθην", "ἐπαιδεύθης", "ἐπαιδεύθη", "ἐπαιδεύθημεν", "ἐπαιδεύθητε", "ἐπαιδεύθησαν"],
+     "endings": ["-ην", "-ης", "-η", "-ημεν", "-ητε", "-ησαν"],
+     "trans": ["I was educated", "you (sg.) were educated", "he/she/it was educated",
+               "we were educated", "you (pl.) were educated", "they were educated"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "perfect", "voice": P, "label": "perfect indicative passive",
+     "group": "indicative passive", "source": "Hansen & Quinn, §43.11",
+     "stem": "πεπαιδευ- (from Principal Part V)", "prefix": "πε",
+     "forms": ["πεπαίδευμαι", "πεπαίδευσαι", "πεπαίδευται", "πεπαιδεύμεθα", "πεπαίδευσθε", "πεπαίδευνται"],
+     "endings": ["-μαι", "-σαι", "-ται", "-μεθα", "-σθε", "-νται"],
+     "trans": ["I have been educated", "you (sg.) have been educated", "he/she/it has been educated",
+               "we have been educated", "you (pl.) have been educated", "they have been educated"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "pluperfect", "voice": P, "label": "pluperfect indicative passive",
+     "group": "indicative passive", "source": "Hansen & Quinn, §43.12",
+     "stem": "ἐπεπαιδευ- (augment + perfect passive stem)", "prefix": "ἐπε",
+     "forms": ["ἐπεπαιδεύμην", "ἐπεπαίδευσο", "ἐπεπαίδευτο", "ἐπεπαιδεύμεθα", "ἐπεπαίδευσθε", "ἐπεπαίδευντο"],
+     "endings": ["-μην", "-σο", "-το", "-μεθα", "-σθε", "-ντο"],
+     "trans": ["I had been educated", "you (sg.) had been educated", "he/she/it had been educated",
+               "we had been educated", "you (pl.) had been educated", "they had been educated"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "present subjunctive", "voice": P, "label": "present subjunctive passive",
+     "group": "subjunctive & optative passive", "source": "Hansen & Quinn, §43.3", "stem": "παιδευ- (present tense stem)",
+     "forms": ["παιδεύωμαι", "παιδεύῃ", "παιδεύηται", "παιδευώμεθα", "παιδεύησθε", "παιδεύωνται"],
+     "endings": ["-ωμαι", "-ῃ", "-ηται", "-ωμεθα", "-ησθε", "-ωνται"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "aorist subjunctive", "voice": P, "label": "aorist subjunctive passive",
+     "group": "subjunctive & optative passive", "source": "Hansen & Quinn, §43.7",
+     "stem": "παιδευθ- (unaugmented aorist passive stem)", "sign": "θ", "accent": "ending",
+     "forms": ["παιδευθῶ", "παιδευθῇς", "παιδευθῇ", "παιδευθῶμεν", "παιδευθῆτε", "παιδευθῶσι(ν)"],
+     "endings": ["-ῶ", "-ῇς", "-ῇ", "-ῶμεν", "-ῆτε", "-ῶσι(ν)"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "present optative", "voice": P, "label": "present optative passive",
+     "group": "subjunctive & optative passive", "source": "Hansen & Quinn, §43.4", "stem": "παιδευ- (present tense stem)",
+     "forms": ["παιδευοίμην", "παιδεύοιο", "παιδεύοιτο", "παιδευοίμεθα", "παιδεύοισθε", "παιδεύοιντο"],
+     "endings": ["-οιμην", "-οιο", "-οιτο", "-οιμεθα", "-οισθε", "-οιντο"]},
+    {"kind": "verb", "lemma": "παιδεύω", "tense": "aorist optative", "voice": P, "label": "aorist optative passive",
+     "group": "subjunctive & optative passive", "source": "Hansen & Quinn, §43.8",
+     "stem": "παιδευθ- (unaugmented aorist passive stem)", "sign": "θ", "accent": "ending",
+     "forms": ["παιδευθείην", "παιδευθείης", "παιδευθείη", "παιδευθεῖμεν / παιδευθείημεν", "παιδευθεῖτε / παιδευθείητε",
+               "παιδευθεῖεν / παιδευθείησαν"],
+     "endings": ["-είην", "-είης", "-είη", "-εῖμεν / -είημεν", "-εῖτε / -είητε", "-εῖεν / -είησαν"]},
+]
+
+# Perfect and pluperfect passive of consonant stems (H&Q §43.14). Generated by conjugate.py and checked against these.
+CONSONANT_PERFECTS = {
+    "γράφω": (["γέγραμμαι", "γέγραψαι", "γέγραπται", "γεγράμμεθα", "γέγραφθε", "—"],
+              ["ἐγεγράμμην", "ἐγέγραψο", "ἐγέγραπτο", "ἐγεγράμμεθα", "ἐγέγραφθε", "—"], "γεγράφθαι"),
+    "πέμπω": (["πέπεμμαι", "πέπεμψαι", "πέπεμπται", "πεπέμμεθα", "πέπεμφθε", "—"],
+              ["ἐπεπέμμην", "ἐπέπεμψο", "ἐπέπεμπτο", "ἐπεπέμμεθα", "ἐπέπεμφθε", "—"], "πεπέμφθαι"),
+    "φυλάττω": (["πεφύλαγμαι", "πεφύλαξαι", "πεφύλακται", "πεφυλάγμεθα", "πεφύλαχθε", "—"],
+                ["ἐπεφυλάγμην", "ἐπεφύλαξο", "ἐπεφύλακτο", "ἐπεφυλάγμεθα", "ἐπεφύλαχθε", "—"], "πεφυλάχθαι"),
+    "κελεύω": (["κεκέλευσμαι", "κεκέλευσαι", "κεκέλευσται", "κεκελεύσμεθα", "κεκέλευσθε", "—"],
+               ["ἐκεκελεύσμην", "ἐκεκέλευσο", "ἐκεκέλευστο", "ἐκεκελεύσμεθα", "ἐκεκέλευσθε", "—"], "κεκελεῦσθαι"),
+}
+
 VERB_SLOTS = ["1st sg.", "2nd sg.", "3rd sg.", "1st pl.", "2nd pl.", "3rd pl."]
 
 # Extra single cards for week 5 (infinitives, principal parts).
@@ -265,6 +349,14 @@ EXTRAS = {
     "w7": [
         ("παιδεύω: perfect infinitive active", "πεπαιδευκέναι",
          "to have educated (completed aspect); always accented on the penult — H&Q §30"),
+    ],
+    "w12": [
+        ("παιδεύω: present infinitive passive", "παιδεύεσθαι",
+         "to be educated, to be being educated (progressive/repeated aspect) — H&Q §43.5"),
+        ("παιδεύω: aorist infinitive passive", "παιδευθῆναι",
+         "to be educated (simple aspect); the syllable before -ναι is always accented — H&Q §43.9"),
+        ("παιδεύω: perfect infinitive passive", "πεπαιδεῦσθαι",
+         "to have been educated (completed aspect); always accented on the penult — H&Q §43.13"),
     ],
 }
 
@@ -476,6 +568,39 @@ VOCAB = {
         ("τάττω, τάξω, ἔταξα, τέταχα, τέταγμαι, ἐτάχθην", "draw up in order, station, appoint", "verb", "H&Q U4"),
         ("φίλος, φίλη, φίλον", "dear, beloved, one's own", "adjective", "H&Q U4"),
     ],
+    "w12": [
+        # Hansen & Quinn, Unit 5 Vocabulary, p. 129 (notes pp. 130–132)
+        ("ἄργυρος, ἀργύρου, ὁ", "silver", "noun", "H&Q U5"),
+        ("ἀργύριον, ἀργυρίου, τό", "small coin; money", "noun (diminutive suffix -ιον)", "H&Q U5"),
+        ("ἄρχω, ἄρξω, ἦρξα, ἦρχα, ἦργμαι, ἤρχθην", "rule, command (+ gen.)",
+         "verb; augment lengthens ἀ- to ἠ- (imperf. ἦρχον)", "H&Q U5"),
+        ("βλάπτω, βλάψω, ἔβλαψα, βέβλαφα, βέβλαμμαι, ἐβλάβην or ἐβλάφθην", "hurt, harm",
+         "verb; aspirated perfect; two aorist passives, both to be learned", "H&Q U5"),
+        ("γῆ, γῆς, ἡ", "earth, land", "noun; circumflex throughout", "H&Q U5"),
+        ("διδάσκαλος, διδασκάλου, ὁ", "teacher", "noun", "H&Q U5"),
+        ("δόξα, δόξης, ἡ", "expectation, belief; reputation, glory", "noun", "H&Q U5"),
+        ("θάνατος, θανάτου, ὁ", "death", "noun", "H&Q U5"),
+        ("ἀθάνατος, ἀθάνατον", "undying, immortal", "adjective, two endings (alpha privative)", "H&Q U5"),
+        ("ἱερός, ἱερᾱ́, ἱερόν", "holy, sacred to (+ gen.)", "adjective", "H&Q U5"),
+        ("ἱερόν, ἱεροῦ, τό", "shrine", "noun (neuter of ἱερός used as a noun)", "H&Q U5"),
+        ("ἱκανός, ἱκανή, ἱκανόν", "sufficient (of things); capable (of people)", "adjective; may take an infinitive", "H&Q U5"),
+        ("ἵππος, ἵππου, ὁ or ἡ", "horse, mare", "noun", "H&Q U5"),
+        ("κίνδῡνος, κινδῡ́νου, ὁ", "danger", "noun", "H&Q U5"),
+        ("λίθος, λίθου, ὁ", "stone", "noun", "H&Q U5"),
+        ("μακρός, μακρᾱ́, μακρόν", "long, tall", "adjective", "H&Q U5"),
+        ("μῑκρός, μῑκρᾱ́, μῑκρόν", "small, little, short", "adjective", "H&Q U5"),
+        ("πεδίον, πεδίου, τό", "plain", "noun", "H&Q U5"),
+        ("πείθω, πείσω, ἔπεισα, πέπεικα, πέπεισμαι, ἐπείσθην", "persuade",
+         "verb (+ acc. + infinitive); θ drops before σ and κ", "H&Q U5"),
+        ("πολέμιος, πολεμίᾱ, πολέμιον", "hostile (+ dat.); as a noun, the enemy", "adjective", "H&Q U5"),
+        ("πρᾱ́ττω, πρᾱ́ξω, ἔπρᾱξα, πέπρᾱχα (trans.) or πέπρᾱγα (intrans.), πέπρᾱγμαι, ἐπρᾱ́χθην", "do; fare",
+         "verb; εὖ πράττω: I fare well", "H&Q U5"),
+        ("πρῶτος, πρώτη, πρῶτον", "first", "adjective", "H&Q U5"),
+        ("ὑπό", "(+ gen.) by (personal agent), under; (+ dat.) under, under the power of; "
+                "(+ acc.) under (with motion), toward (of time)", "preposition", "H&Q U5"),
+        ("φόβος, φόβου, ὁ", "fear", "noun", "H&Q U5"),
+        ("φοβερός, φοβερᾱ́, φοβερόν", "fearful (feeling or causing fear)", "adjective", "H&Q U5"),
+    ],
 }
 
 
@@ -497,6 +622,19 @@ VERB_NOTES = [
     "Optative = a vowel + ι before the endings -μι, -ς, (none), -μεν, -τε, -εν: οι in the present, αι in the aorist.",
     "There is no future subjunctive: παιδεύσω is future indicative or aorist subjunctive, and context decides.",
     "One letter apart: παιδεύει / παιδεύῃ, παιδεύσει / παιδεύσῃ, παιδεύετε / παιδεύητε (indicative / subjunctive).",
+    "Passive person markers: primary -μαι, -σαι, -ται, -μεθα, -σθε, -νται (present, future, perfect, and the "
+    "subjunctive); secondary -μην, -σο, -το, -μεθα, -σθε, -ντο (imperfect, pluperfect, and the optative).",
+    "Between vowels σ drops out of the 2nd singular: *-εσαι → -ῃ / -ει, *-εσο → -ου, *-οισο → -οιο. "
+    "The perfect and pluperfect keep it (πεπαίδευσαι, ἐπεπαίδευσο) because no thematic vowel comes before it.",
+    "The aorist passive comes from Principal Part VI and uses ACTIVE person markers (-ν, -ς, —, -μεν, -τε, -σαν) "
+    "after the vowel η: only the stem παιδευθ- shows that it is passive.",
+    "Future passive = unaugmented aorist passive stem + ησ + the present passive endings: παιδευθήσομαι. "
+    "It is built from Principal Part VI, not II.",
+    "Perfect and pluperfect passive = Principal Part V minus -μαι, with the endings added directly (no thematic "
+    "vowel). Consonant stems change: labial → μμ ψ π φθ, palatal → γμ ξ κ χθ, dental or σ → σμ σ στ σθ; "
+    "their 3rd plural is a compound form (H&Q Appendix).",
+    "Fixed passive accents: the aorist subjunctive has a circumflex on the ending (παιδευθῶ); the aorist optative "
+    "never goes back past the ι of the ending (παιδευθείην); -ῆναι and the perfect -σθαι are accented on the penult.",
     "Sequence of moods: after a primary main verb (present, future, perfect) a purpose clause takes the subjunctive; "
     "after a secondary one (imperfect, aorist, pluperfect) it takes the optative.",
 ]
@@ -547,7 +685,7 @@ ACCENT_RULES = [
          ["χῶραι", "ἄνθρωποι", "νῆσοι"]),
         ("Exception: in the optative, final -οι and -αι count as LONG.", ["παιδεύοι", "παιδεύσαι"]),
     ]},
-    {"title": "Recessive accent: verbs", "source": "Hansen & Quinn §11", "items": [
+    {"title": "Recessive accent: verbs", "source": "Hansen & Quinn §11, §43", "items": [
         ("Most verb forms push the accent as far from the end as the rules allow.", []),
         ("Three or more syllables: short ultima → acute on the antepenult; long ultima → acute on the penult.",
          ["ἐπαίδευον", "παιδεύει", "πεπαίδευκα", "ἔπαυσα"]),
@@ -556,6 +694,10 @@ ACCENT_RULES = [
         ("Infinitives so far break the pattern: the aorist active infinitive is accented on the penult (so παιδεῦσαι, "
          "unlike the optative παιδεύσαι), and the perfect active infinitive always on the penult.",
          ["παιδεῦσαι", "πεπαιδευκέναι"]),
+        ("Passive exceptions (H&Q §43.7–9, 13): the aorist passive subjunctive has a circumflex on the ending; the "
+         "aorist passive optative never goes back past the ι of the ending; the syllable before -ναι is always accented; "
+         "the perfect passive infinitive is accented on the penult.",
+         ["παιδευθῶ", "παιδευθείην", "παιδευθῆναι", "πεπαιδεῦσθαι"]),
     ]},
     {"title": "Persistent accent: nouns", "source": "Hansen & Quinn §§12, 14–15", "items": [
         ("A noun's accent is given by the nominative singular and tries to stay on that syllable in every form. "

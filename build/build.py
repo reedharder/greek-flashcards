@@ -16,7 +16,8 @@ import unicodedata
 
 import genanki
 
-from data import WEEKS, PARADIGMS, EXTRAS, ALPHABET, DIPHTHONGS, VOCAB, VERB_SLOTS, VERB_NOTES, VERB_ENGLISH, ACCENT_PATTERNS, ACCENT_RULES
+from data import (WEEKS, PARADIGMS, EXTRAS, ALPHABET, DIPHTHONGS, VOCAB, VERB_SLOTS, VERB_NOTES, VERB_ENGLISH,
+                  ACCENT_PATTERNS, ACCENT_RULES, CONSONANT_PERFECTS)
 import conjugate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -290,6 +291,12 @@ build_adjective_deck("w10-paradigms", W10_ADJS)
 add_deck("w10-vocab", "w10", "vocab", "Vocabulary: Hansen & Quinn Unit 4", "Hansen & Quinn pp. 99–103")
 build_vocab_deck("w10-vocab", VOCAB["w10"])
 
+add_deck("w12-passive", "w12", "memorize", "παιδεύω: the passive of every tense and mood so far",
+         "H&Q Unit 5 §43.1–13, plus the passive infinitives")
+build_verb_deck("w12-passive", PARADIGMS["w12"], EXTRAS["w12"])
+add_deck("w12-vocab", "w12", "vocab", "Vocabulary: Hansen & Quinn Unit 5", "Hansen & Quinn pp. 129–132")
+build_vocab_deck("w12-vocab", VOCAB["w12"])
+
 
 # ---------------------------------------------------------------------------
 # Review sheets: the week's tables (forms split stem | ending) and vocab lists
@@ -315,6 +322,8 @@ def split_form(form, ending):
 
 
 def form_cell(form, ending=""):
+    if form == "—":   # no simple form (e.g. a compound 3rd plural)
+        return {"stem": "—", "end": "", "audio": None}
     if " / " in form:   # alternative forms, e.g. παιδεύσαις / παιδεύσειας
         ends = ending.split(" / ") if ending else [""] * len(form.split(" / "))
         return {"alts": [form_cell(f, e) for f, e in zip(form.split(" / "), ends)], "audio": audio(form)}
@@ -322,13 +331,24 @@ def form_cell(form, ending=""):
     return {"stem": stem, "end": end, "audio": audio(form)}
 
 
+def bare_text(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
+
+
 def mark_stem(c, prefix, sign):
-    """Pull the augment/reduplication prefix and the tense sign out of the stem so the sheet can colour them."""
+    """Pull the augment/reduplication prefix and the tense sign out of the stem so the sheet can colour them.
+    Matched on bare letters, so an accent inside the sign (παιδευθήσ-) still matches θησ."""
     for cell in c.get("alts", [c]):
-        if prefix and cell["stem"].startswith(prefix):
-            cell["aug"], cell["stem"] = prefix, cell["stem"][len(prefix):]
-        if sign and cell["stem"].endswith(sign):
-            cell["sign"], cell["stem"] = sign, cell["stem"][:-len(sign)]
+        if "stem" not in cell:
+            continue
+        cl = clusters(cell["stem"])
+        if prefix and bare_text(cell["stem"]).startswith(bare_text(prefix)):
+            n = len(bare_text(prefix))
+            cell["aug"], cl = nfc("".join(cl[:n])), cl[n:]
+        if sign and bare_text("".join(cl)).endswith(bare_text(sign)) and len(cl) > len(bare_text(sign)):
+            n = len(bare_text(sign))
+            cell["sign"], cl = nfc("".join(cl[-n:])), cl[:-n]
+        cell["stem"] = nfc("".join(cl))
     return c
 
 
@@ -413,6 +433,7 @@ REVIEW["w7"] = {"tables": verb_review(PARADIGMS["w7"], EXTRAS["w7"], vid="w7"),
                 "vocab": [vocab_review(VOCAB["w7"], "Hansen & Quinn Unit 3")]}
 REVIEW["w10"] = {"tables": noun_review(W10_NOUNS) + adjective_review(W10_ADJS),
                  "vocab": [vocab_review(VOCAB["w10"], "Hansen & Quinn Unit 4")]}
+# Week 12's sheet is finished below, once the consonant-stem tables and principal parts can be generated
 REVIEW["w6"] = {"tables": [t for w in ("w2", "w3", "w4", "w5") for t in REVIEW[w]["tables"]],
                 "vocab": [v for w in ("w2", "w4", "w5") for v in REVIEW[w]["vocab"]]}
 
@@ -421,46 +442,57 @@ REVIEW["w6"] = {"tables": [t for w in ("w2", "w3", "w4", "w5") for t in REVIEW[w
 # All verb forms so far: synopsis, paradigms by principal part, and overlaps in formation
 # ---------------------------------------------------------------------------
 PP_OF = {"present": "I", "imperfect": "I", "future": "II", "aorist": "III", "perfect": "IV", "pluperfect": "IV"}
+PP_OF_PASSIVE = {"present": "I", "imperfect": "I", "future": "VI", "aorist": "VI", "perfect": "V", "pluperfect": "V"}
 PP_INFO = {"I": ("παιδεύω", "present stem παιδευ-"), "II": ("παιδεύσω", "future stem παιδευσ-"),
            "III": ("ἐπαίδευσα", "aorist stem παιδευσ- (augmented ἐπαιδευσ- in the indicative)"),
-           "IV": ("πεπαίδευκα", "perfect active stem πεπαιδευκ-")}
+           "IV": ("πεπαίδευκα", "perfect active stem πεπαιδευκ-"),
+           "V": ("πεπαίδευμαι", "perfect middle/passive stem πεπαιδευ-"),
+           "VI": ("ἐπαιδεύθην", "aorist passive stem παιδευθ- (augmented ἐπαιδευθ- in the indicative)")}
+PPS = ["I", "II", "III", "IV", "V", "VI"]
 MOODS = ["indicative", "subjunctive", "optative", "infinitive"]
+VOICES_ORDER = ["active", "passive"]
 SECONDARY = {"imperfect", "aorist", "pluperfect"}
-# how each infinitive splits, like the finite forms: ending, then augment/reduplication prefix and tense sign
-INF_PARTS = {"present": ("-ειν", None, None), "aorist": ("-αι", None, "σ"), "perfect": ("-έναι", "πε", "κ")}
+VERB_WEEKS = ("w5", "w7", "w12")
+# how each infinitive splits, like the finite forms: ending; its augment/reduplication and tense sign come from the
+# finite table named by (tense, mood)
+INF_PARTS = {("present", "active"): ("-ειν", None), ("aorist", "active"): ("-αι", ("aorist", "subjunctive")),
+             ("perfect", "active"): ("-έναι", ("perfect", "indicative")),
+             ("present", "passive"): ("-εσθαι", None), ("aorist", "passive"): ("-ῆναι", ("aorist", "subjunctive")),
+             ("perfect", "passive"): ("-σθαι", ("perfect", "indicative"))}
 
 
-def bare_text(s):
-    return "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
+def pp_of(v):
+    return (PP_OF_PASSIVE if v.get("voice") == "passive" else PP_OF)[v["t"]]
 
 
-def all_verbs(paradigms):
-    """Every finite verb table so far, with tense and mood split out."""
+def all_verbs(paradigms, wids=VERB_WEEKS):
+    """Every finite verb table so far, with tense, mood and voice split out."""
     out = []
-    for wid in ("w5", "w7"):
+    for wid in wids:
         for v in paradigms.get(wid, []):
             if v.get("kind") != "verb":
                 continue
             tense, *mood = v["tense"].split()
-            out.append(dict(v, t=tense, mood=mood[0] if mood else "indicative"))
+            out.append(dict(v, t=tense, mood=mood[0] if mood else "indicative", voice=v.get("voice", "active")))
     return out
 
 
-def all_infinitives(extras, verbs):
-    """Infinitives, marked like the finite forms of their tense (σ/ψ/ξ, reduplication + κ)."""
-    def marks_of(tense, mood):
-        v = next((v for v in verbs if v["t"] == tense and v["mood"] == mood), {})
-        return v.get("prefix"), v.get("sign", "σ" if tense == "aorist" else None)
+def all_infinitives(extras, verbs, wids=VERB_WEEKS):
+    """Infinitives, marked like the finite forms of their tense (σ/ψ/ξ, reduplication + κ, θ)."""
     out = []
-    for wid in ("w5", "w7"):
+    for wid in wids:
         for label, form, note in extras.get(wid, []):
-            if "infinitive" in label:
-                tense = label.split(":")[1].split()[0]
-                end = INF_PARTS[tense][0]
-                prefix, sign = (None, None) if tense == "present" else \
-                    ((None, marks_of("aorist", "subjunctive")[1]) if tense == "aorist" else marks_of("perfect", "indicative"))
-                out.append({"t": tense, "form": form, "label": f"{tense} infinitive active", "note": note,
-                            "cell": mark_stem(form_cell(form, end), prefix, sign)})
+            if "infinitive" not in label:
+                continue
+            tense = label.split(":")[1].split()[0]
+            voice = "passive" if "passive" in label else "active"
+            end, model = INF_PARTS[(tense, voice)]
+            if voice == "passive" and tense == "perfect" and not bare_text(form).endswith("σθαι"):
+                end = "-θαι"   # consonant stem: γεγράφθαι
+            v = next((v for v in verbs if model and (v["t"], v["mood"], v["voice"]) == (*model, voice)), {})
+            prefix, sign = v.get("prefix"), v.get("sign", "σ" if (tense, voice) == ("aorist", "active") else None)
+            out.append({"t": tense, "voice": voice, "form": form, "label": f"{tense} infinitive {voice}", "note": note,
+                        "cell": mark_stem(form_cell(form, end), prefix, sign)})
     return out
 
 
@@ -470,59 +502,69 @@ def verb_cells(v):
     return [mark_stem(form_cell(f, e), prefix, sign) for f, e in zip(v["forms"], v["endings"])]
 
 
-def verbs_review(paradigms=PARADIGMS, extras=EXTRAS, pp_info=None):
-    verbs = all_verbs(paradigms)
-    infs = all_infinitives(extras, verbs)
+def verbs_review(paradigms=PARADIGMS, extras=EXTRAS, pp_info=None, wids=VERB_WEEKS, vid="verbs"):
+    verbs = all_verbs(paradigms, wids)
+    infs = all_infinitives(extras, verbs, wids)
     pp_info = pp_info or PP_INFO
+    voices = [x for x in VOICES_ORDER if any(v["voice"] == x for v in verbs)]
+    # with one voice the labels drop it, as before the passive arrived
+    lab = (lambda l: l) if len(voices) > 1 else (lambda l: l.replace(" active", ""))
     order = ["present", "imperfect", "future", "aorist", "perfect", "pluperfect"]
-    # 1. synopsis: first singular of every tense x mood, infinitives in their own column
-    rows = []
-    for t in order:
-        cells = []
-        for m in MOODS:
-            if m == "infinitive":
-                inf = next((i for i in infs if i["t"] == t), None)
-                cells.append(inf["cell"] if inf else {"none": "indicative only" if t in ("imperfect", "pluperfect") else "later"})
-                continue
-            v = next((v for v in verbs if v["t"] == t and v["mood"] == m), None)
-            if v:
-                cells.append(verb_cells(v)[0])
-            elif t in ("imperfect", "pluperfect"):
-                cells.append({"none": "indicative only"})
-            elif t == "future" and m == "subjunctive":
-                cells.append({"none": "does not exist"})
-            elif t == "perfect":
-                cells.append({"none": "rare (H&Q appendix)"})
-            else:
-                cells.append({"none": "later"})
-        if any("none" not in c for c in cells):
-            rows.append({"tense": t, "pp": PP_OF[t], "seq": "secondary" if t in SECONDARY else "primary", "cells": cells})
-    synopsis = {"type": "synopsis", "title": "Synopsis: first person singular (infinitive in the last column)",
-                "source": "Hansen & Quinn, Units 2–3; cf. the synopses on pp. 78 and 82", "moods": MOODS, "rows": rows}
+    units = "Units 2–5" if "passive" in voices else "Units 2–3"
+    # 1. synopsis per voice: first singular of every tense x mood, infinitives in their own column
+    tables = []
+    for voice in voices:
+        rows = []
+        for t in order:
+            cells = []
+            for m in MOODS:
+                if m == "infinitive":
+                    inf = next((i for i in infs if i["t"] == t and i["voice"] == voice), None)
+                    cells.append(inf["cell"] if inf else {"none": "indicative only" if t in ("imperfect", "pluperfect") else "later"})
+                    continue
+                v = next((v for v in verbs if v["t"] == t and v["mood"] == m and v["voice"] == voice), None)
+                if v:
+                    cells.append(verb_cells(v)[0])
+                elif t in ("imperfect", "pluperfect"):
+                    cells.append({"none": "indicative only"})
+                elif t == "future" and m == "subjunctive":
+                    cells.append({"none": "does not exist"})
+                elif t == "perfect":
+                    cells.append({"none": "rare (H&Q appendix)"})
+                else:
+                    cells.append({"none": "later"})
+            if any("none" not in c for c in cells):
+                pp = (PP_OF_PASSIVE if voice == "passive" else PP_OF)[t]
+                rows.append({"tense": t, "pp": pp, "seq": "secondary" if t in SECONDARY else "primary", "cells": cells})
+        title = "Synopsis: first person singular (infinitive in the last column)"
+        tables.append({"type": "synopsis", "title": title if len(voices) == 1 else f"Synopsis, {voice}: first person singular "
+                       "(infinitive in the last column)",
+                       "source": f"Hansen & Quinn, {units}; cf. the synopses on pp. 78 and 82", "moods": MOODS, "rows": rows})
 
     # 2. full paradigms grouped by principal part
-    tables = [synopsis]
-    for pp in ("I", "II", "III", "IV"):
-        vs = sorted((v for v in verbs if PP_OF[v["t"]] == pp), key=lambda v: (MOODS.index(v["mood"]), order.index(v["t"])))
+    for pp in PPS:
+        vs = sorted((v for v in verbs if pp_of(v) == pp),
+                    key=lambda v: (VOICES_ORDER.index(v["voice"]), MOODS.index(v["mood"]), order.index(v["t"])))
         if not vs:
             continue
         head, stem = pp_info[pp]
-        tenses = [{"tense": v["label"].replace(" active", ""), "label": v["label"], "stem": v["stem"], "source": v["source"],
+        tenses = [{"tense": lab(v["label"]), "label": v["label"], "stem": v["stem"], "source": v["source"],
                    "recite": audio(", ".join(v["forms"]), slow=True), "forms": verb_cells(v), "trans": v.get("trans")}
                   for v in vs]
-        extras = [{"label": i["label"], "greek": i["form"], "note": i["note"], "audio": audio(i["form"])}
-                  for i in infs if PP_OF[i["t"]] == pp]
+        extras_ = [{"label": lab(i["label"]), "greek": i["form"], "note": i["note"], "audio": audio(i["form"])}
+                   for i in infs if pp_of(i) == pp]
         tables.append({"type": "verb", "title": f"Principal Part {pp}: {head} · {stem}", "lemma": vs[0]["lemma"],
-                       "slots": VERB_SLOTS, "tenses": tenses, "extras": extras})
+                       "slots": VERB_SLOTS, "tenses": tenses, "extras": extras_})
 
     # 3. overlaps, computed from the paradigms
     parses = {}   # exact form -> its parses
     for v in verbs:
         for slot, f in zip(VERB_SLOTS, v["forms"]):
             for alt in f.split(" / "):
-                parses.setdefault(nfc(alt), []).append(f"{slot} {v['label'].replace(' active', '')}")
+                if alt != "—":
+                    parses.setdefault(nfc(alt), []).append(f"{slot} {lab(v['label'])}")
     for i in infs:
-        parses.setdefault(nfc(i["form"]), []).append(i["label"].replace(" active", ""))
+        parses.setdefault(nfc(i["form"]), []).append(lab(i["label"]))
     same = [{"form": f, "audio": audio(f), "parses": ps} for f, ps in parses.items() if len(ps) > 1]
     by_letters = {}
     for f in parses:
@@ -533,7 +575,7 @@ def verbs_review(paradigms=PARADIGMS, extras=EXTRAS, pp_info=None):
     groups = {}
     for v in verbs:
         groups.setdefault(norm(v["endings"]), []).append(v)
-    shared = [{"endings": vs[0]["endings"], "tenses": [v["label"].replace(" active", "") for v in vs]}
+    shared = [{"endings": vs[0]["endings"], "tenses": [lab(v["label"]) for v in vs]}
               for vs in groups.values() if len(vs) > 1]
     keys = list(groups)
     for a in range(len(keys)):
@@ -542,24 +584,26 @@ def verbs_review(paradigms=PARADIGMS, extras=EXTRAS, pp_info=None):
             if len(diff) == 1:
                 i = diff[0]
                 va, vb = groups[keys[a]][0], groups[keys[b]][0]
-                shared.append({"endings": va["endings"], "tenses": [va["label"].replace(" active", ""), vb["label"].replace(" active", "")],
+                shared.append({"endings": va["endings"], "tenses": [lab(va["label"]), lab(vb["label"])],
                                "except": f"{VERB_SLOTS[i]}: {va['endings'][i]} vs. {vb['endings'][i]}"})
     marks = []
-    for v in sorted(verbs, key=lambda v: (MOODS.index(v["mood"]), order.index(v["t"]))):
+    for v in sorted(verbs, key=lambda v: (VOICES_ORDER.index(v["voice"]), MOODS.index(v["mood"]), order.index(v["t"]))):
         c = verb_cells(v)[0]
-        c = c.get("alts", [c])[0]
-        marks.append((v["label"].replace(" active", ""), c))
+        marks.append((lab(v["label"]), c.get("alts", [c])[0]))
     for i in infs:
-        c = i["cell"].get("alts", [i["cell"]])[0]
-        marks.append((i["label"].replace(" active", ""), c))
-    matrix = {"cols": ["augment ἐ-", "reduplication πε-", "tense sign σ", "tense sign κ"],
-              "rows": [{"label": lab, "marks": ["ἐ" in c.get("aug", ""), "πε" in c.get("aug", ""),
-                                                c.get("sign") == "σ", c.get("sign") == "κ"]} for lab, c in marks]}
-    overlaps = {"type": "overlaps", "title": "Overlaps in formation", "same": same, "accent": accent,
-                "shared": shared, "matrix": matrix, "notes": VERB_NOTES}
-    tables.append(overlaps)
+        marks.append((lab(i["label"]), i["cell"].get("alts", [i["cell"]])[0]))
+    cols = [("augment ἐ-", lambda c: c.get("aug", "").startswith("ἐ")),
+            ("reduplication", lambda c: len(c.get("aug", "")) > (1 if c.get("aug", "").startswith("ἐ") else 0)),
+            ("tense sign σ", lambda c: "σ" in c.get("sign", "")),
+            ("tense sign κ", lambda c: c.get("sign") == "κ"),
+            ("aorist passive θ", lambda c: "θ" in c.get("sign", ""))]
+    cols = [(n, f) for n, f in cols if any(f(c) for _, c in marks)]
+    matrix = {"cols": [n for n, _ in cols], "rows": [{"label": l, "marks": [f(c) for _, f in cols]} for l, c in marks]}
+    notes = VERB_NOTES if "passive" in voices else [n for n in VERB_NOTES if "passive" not in n.lower()]
+    tables.append({"type": "overlaps", "title": "Overlaps in formation", "same": same, "accent": accent,
+                   "shared": shared, "matrix": matrix, "notes": notes})
     for i, t in enumerate(tables):
-        t["vid"] = f"verbs:{i}"
+        t["vid"] = f"{vid}:{i}"
     return {"tables": tables, "vocab": [], "label": "All weeks", "topic": "All verb forms so far"}
 
 
@@ -598,7 +642,7 @@ REVIEW["w1"]["tables"] = REVIEW["w1"]["tables"] + [{"type": "heading", "title": 
 # parts, the noun and article tables, and the Hansen & Quinn vocabulary for Units 1–3.
 REVIEW["w8"] = {
     "tables": [{"type": "heading", "title": "Verbs: every form of παιδεύω so far", "vid": "w8:head"}]
-              + REVIEW["verbs"]["tables"]
+              + verbs_review(wids=("w5", "w7"), vid="w8v")["tables"]
               + [principal_parts_table(("w5", "w7")),
                  {"type": "heading", "title": "Nouns and the article"}]
               + REVIEW["w2"]["tables"] + REVIEW["w3"]["tables"] + REVIEW["w4"]["tables"]
@@ -622,33 +666,87 @@ def vocab_verbs():
 
 
 def infinitive_templates(wid):
-    return [(label.split(":")[1].split()[0], form, note) for label, form, note in EXTRAS.get(wid, []) if "infinitive" in label]
+    return [(label.split(":")[1].split()[0], "passive" if "passive" in label else "active", form, note)
+            for label, form, note in EXTRAS.get(wid, []) if "infinitive" in label]
+
+
+def english_of(lemma):
+    return dict(zip(("base", "s3", "past", "pp", "ing"), VERB_ENGLISH[lemma]))
 
 
 # the generator must reproduce παιδεύω exactly before it is trusted with any other verb
-_check, _ = conjugate.conjugate(["παιδεύω", "παιδεύσω", "ἐπαίδευσα", "πεπαίδευκα"], PARADIGMS["w5"] + PARADIGMS["w7"],
-                                infinitive_templates("w5") + infinitive_templates("w7"), dict(zip(("base", "s3", "past", "pp", "ing"), VERB_ENGLISH["παιδεύω"])))
-assert [f for v in _check for f in v["forms"]] == [nfc(f) for v in PARADIGMS["w5"] + PARADIGMS["w7"] for f in v["forms"]], "conjugate.py drifted"
+_tpl = [v for w in VERB_WEEKS for v in PARADIGMS[w]]
+_itpl = [i for w in VERB_WEEKS for i in infinitive_templates(w)]
+_check, _icheck = conjugate.conjugate(["παιδεύω", "παιδεύσω", "ἐπαίδευσα", "πεπαίδευκα", "πεπαίδευμαι", "ἐπαιδεύθην"],
+                                      _tpl, _itpl, english_of("παιδεύω"))
+assert [f for v in _check for f in v["forms"]] == [nfc(f) for v in _tpl for f in v["forms"]], "conjugate.py drifted"
+assert [f for _, _, f, _ in _icheck] == [nfc(f) for _, _, f, _ in _itpl], "conjugate.py drifted (infinitives)"
+VOCAB_PARTS = {nfc(h.split(",")[0]): [nfc(p.strip()) for p in h.split(",")]
+               for w in VOCAB for h, _, pos, _ in VOCAB[w] if pos.startswith("verb") and len(h.split(",")) == 6}
+for _lemma, (_perf, _plup, _inf) in CONSONANT_PERFECTS.items():   # and H&Q's consonant-stem perfects (§43.14)
+    assert conjugate.perfect_passive(VOCAB_PARTS[_lemma])[:3] == ([nfc(f) for f in _perf], [nfc(f) for f in _plup], nfc(_inf)), _lemma
+
+
+def consonant_review():
+    """H&Q §43.14 as two tables (perfect, pluperfect), one column per consonant type."""
+    kinds = {"γράφω": "labial: -μμαι", "πέμπω": "labial after μ: -μμαι", "φυλάττω": "palatal: -γμαι",
+             "κελεύω": "dental / σ: -σμαι"}
+    tables = []
+    for tense, idx, ends in (("perfect", 0, ("μαι", "σαι", "ται", "μεθα", "σθε", "νται")),
+                             ("pluperfect", 1, ("μην", "σο", "το", "μεθα", "σθε", "ντο"))):
+        cols, extras = [], []
+        for lemma, kind in kinds.items():
+            parts = VOCAB_PARTS[lemma]
+            perf, plup, inf, shown = conjugate.perfect_passive(parts)
+            forms = perf if idx == 0 else plup
+            stem = shown if idx == 0 else "ἐ" + shown
+            endings = conjugate.consonant_endings(forms, stem, [f"-{e}" for e in ends])
+            redup = conjugate.strip_accents(parts[4])[:2]
+            trans = conjugate.passive_trans(tense, english_of(lemma))
+            trans[5] = "compound form (H&Q Appendix)"
+            cols.append({"tense": f"{forms[0]} ({kind})", "label": f"{tense} indicative passive", "stem": stem + "-",
+                         "source": "Hansen & Quinn, §43.14", "recite": audio(", ".join(forms), slow=True),
+                         "forms": [mark_stem(form_cell(f, e), redup if idx == 0 else "ἐ" + redup, None)
+                                   for f, e in zip(forms, endings)], "trans": trans})
+            if idx == 0:
+                extras.append({"label": f"{lemma}: perfect infinitive passive", "greek": inf, "audio": audio(inf),
+                               "note": "σ of -σθαι drops and a labial or palatal turns aspirate, as in the 2nd plural; "
+                                       "accented on the penult"})
+        tables.append({"type": "verb", "title": f"Consonant stems: {tense} indicative passive", "lemma": "",
+                       "slots": VERB_SLOTS, "tenses": cols, "extras": extras})
+    return tables
+
+
+# Week 12: the passive tables, H&Q's consonant-stem perfects, and every vocabulary verb's principal parts
+# (Principal Parts V and VI now matter)
+REVIEW["w12"] = {"tables": verb_review(PARADIGMS["w12"], EXTRAS["w12"], title="passive", vid="w12")
+                 + [{"type": "heading", "title": "Perfect and pluperfect passive of consonant stems (read, pp. 122–124)"}]
+                 + consonant_review()
+                 + [{"type": "heading", "title": "Principal parts"}, principal_parts_table(("w5", "w7", "w10", "w12"))],
+                 "vocab": [vocab_review(VOCAB["w12"], "Hansen & Quinn Unit 5")]}
 
 VERB_VARIANTS, VERB_CHOICES = {}, [{"lemma": "παιδεύω", "gloss": "educate, teach", "src": "H&Q U2"}]
 for parts, gloss, src in vocab_verbs():
     lemma = parts[0]
     if lemma == "παιδεύω" or lemma not in VERB_ENGLISH:
         continue
-    english = dict(zip(("base", "s3", "past", "pp", "ing"), VERB_ENGLISH[lemma]))
+    english = english_of(lemma)
     par, ext = {}, {}
-    for wid in ("w5", "w7"):
+    for wid in VERB_WEEKS:
         tables, infs = conjugate.conjugate(parts, PARADIGMS[wid], infinitive_templates(wid), english)
         par[wid] = tables
-        ext[wid] = [(f"{lemma}: {t} infinitive active", f, n) for t, f, n in infs]
+        ext[wid] = [(f"{lemma}: {t} infinitive {voice}", f, n) for t, voice, f, n in infs]
     ext["w5"].append((f"{lemma}: the six principal parts", ", ".join(parts),
                       "I present · II future · III aorist · IV perfect act. · V perfect mid./pass. · VI aorist passive"))
     st = conjugate.stems(parts)
     pp_info = {"I": (parts[0], f"present stem {st['present']}-"), "II": (parts[1], f"future stem {st['future']}-"),
                "III": (parts[2], f"aorist stem {st['aorist']}- (augmented {st['aorist_aug']}- in the indicative)"),
-               "IV": (parts[3], f"perfect active stem {st['perfect']}-")}
+               "IV": (parts[3], f"perfect active stem {st['perfect']}-"),
+               "V": (parts[4], f"perfect middle/passive stem {conjugate.perfect_passive(parts)[3]}-"),
+               "VI": (parts[5], f"aorist passive stem {st['aorist_pass']}- (augmented {st['aorist_pass_aug']}- in the indicative)")}
     tables = verb_review(par["w5"], ext["w5"], vid="w5") + verb_review(par["w7"], ext["w7"], vid="w7") \
-        + verbs_review(par, ext, pp_info)["tables"]
+        + verb_review(par["w12"], ext["w12"], title="passive", vid="w12") \
+        + verbs_review(par, ext, pp_info)["tables"] + verbs_review(par, ext, pp_info, wids=("w5", "w7"), vid="w8v")["tables"]
     VERB_VARIANTS[lemma] = {t["vid"]: t for t in tables}
     VERB_VARIANTS[lemma]["w8:head"] = {"type": "heading", "title": f"Verbs: every form of {lemma} so far", "vid": "w8:head"}
     VERB_CHOICES.append({"lemma": lemma, "gloss": gloss, "src": src})

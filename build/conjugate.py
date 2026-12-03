@@ -4,6 +4,7 @@ Finite forms take recessive accent; the aorist infinitive is accented on the pen
 infinitive on the penult (-έναι). Vowel length follows the spelling: η, ω, diphthongs, iota-subscript vowels
 and α/ι/υ with a macron or circumflex are long. Final -αι/-οι count short except in the optative.
 Only consonant-initial verbs are handled (syllabic augment ἐ-), which covers every verb so far.
+Passive tables (H&Q Unit 5) come from Principal Parts I, V and VI, including the consonant-stem perfects (§43.14).
 """
 import re
 import unicodedata
@@ -97,15 +98,59 @@ def accent_form(form, optative=False, fixed=None):
     return out + ("(ν)" if nu else "")
 
 
+def unaugment(stem):
+    return nfc(nfd(stem)[2:]) if nfd(stem).startswith("ε" + SMOOTH) else stem
+
+
 def stems(parts):
-    """Tense stems from the first four principal parts."""
+    """Tense stems from the principal parts (V and VI only when given)."""
     p1, p2, p3, p4 = (strip_accents(p) for p in parts[:4])
     present = p1[:-1]                      # -ω
     future = p2[:-1]                       # -ω
     aorist_aug = p3[:-1]                   # -α
-    aorist = nfc(nfd(aorist_aug)[2:]) if nfd(aorist_aug).startswith("ε" + SMOOTH) else aorist_aug
     perfect = p4[:-1]                      # -α
-    return {"present": present, "future": future, "aorist": aorist, "aorist_aug": aorist_aug, "perfect": perfect}
+    out = {"present": present, "future": future, "aorist": unaugment(aorist_aug), "aorist_aug": aorist_aug,
+           "perfect": perfect}
+    if len(parts) >= 6:
+        out["perfect_pass"] = strip_accents(parts[4])[:-3]       # -μαι
+        out["aorist_pass_aug"] = strip_accents(parts[5])[:-2]    # -ην
+        out["aorist_pass"] = unaugment(out["aorist_pass_aug"])
+    return out
+
+
+# Perfect / pluperfect passive endings after a consonant stem (H&Q §43.14): what replaces the stem's last
+# consonant + ending in each person; 3rd plural is a compound form, given as "—".
+CONSONANT_ENDINGS = {
+    "μμ": (["μμαι", "ψαι", "πται", "μμεθα", "φθε", "—"], ["μμην", "ψο", "πτο", "μμεθα", "φθε", "—"], "φθαι"),
+    "γμ": (["γμαι", "ξαι", "κται", "γμεθα", "χθε", "—"], ["γμην", "ξο", "κτο", "γμεθα", "χθε", "—"], "χθαι"),
+    "σμ": (["σμαι", "σαι", "σται", "σμεθα", "σθε", "—"], ["σμην", "σο", "στο", "σμεθα", "σθε", "—"], "σθαι"),
+}
+
+
+def perfect_passive(parts):
+    """(perfect forms, pluperfect forms, perfect infinitive, stem shown), accented, from Principal Part V."""
+    p5 = strip_accents(parts[4])
+    present = strip_accents(parts[0])[:-1]
+    kind = next((k for k in CONSONANT_ENDINGS if p5.endswith(k + "αι")), None)
+    if kind is None:   # vowel stem: endings straight onto the stem
+        base = p5[:-3]
+        perf = [base + e for e in ("μαι", "σαι", "ται", "μεθα", "σθε", "νται")]
+        plup = ["ἐ" + base + e for e in ("μην", "σο", "το", "μεθα", "σθε", "ντο")]
+        inf = base + "σθαι"
+        shown = base
+    else:
+        base = p5[:-4]
+        perf_e, plup_e, inf_e = CONSONANT_ENDINGS[kind]
+        # a nasal before the labial (πέμπω: πεπεμπ-) shows up wherever the labial does: πέπεμψαι, πέπεμπται
+        nasal = "μ" if kind == "μμ" and present.endswith("μπ") else ""
+        def join(b, e):
+            return "—" if e == "—" else b + (e if e.startswith(kind) else nasal + e)
+        perf = [join(base, e) for e in perf_e]
+        plup = [join("ἐ" + base, e) for e in plup_e]
+        inf = base + nasal + inf_e
+        shown = base + nasal
+    acc = lambda f: f if f == "—" else accent_form(f)
+    return [acc(f) for f in perf], [acc(f) for f in plup], accent_form(inf, fixed="penult"), shown
 
 
 def augment(stem):
@@ -119,10 +164,17 @@ def conjugate(parts, template, template_infs, english):
     tense_sign = st["future"][-1] if st["future"][-1] in "σψξ" else None
     redup = st["perfect"][:2]
     perf_sign = "κ" if st["perfect"].endswith("κ") else None
+    if "aorist_pass" in st:
+        theta = "θ" if st["aorist_pass"].endswith("θ") else None   # ἐγράφην has no θ
+        pp_redup = st["perfect_pass"][:2]
+        perf_pass, plup_pass, perf_pass_inf, st["perfect_pass"] = perfect_passive(parts)
     out = []
     for v in template:
         tense, *mood = v["tense"].split()
         mood = mood[0] if mood else "indicative"
+        if v.get("voice") == "passive":
+            out.append(passive_table(v, tense, mood, st, lemma, english, theta, pp_redup, perf_pass, plup_pass))
+            continue
         if tense == "present":
             stem, prefix, sign = st["present"], None, None
         elif tense == "imperfect":
@@ -147,7 +199,19 @@ def conjugate(parts, template, template_infs, english):
             new["trans"] = english_trans(tense, english)
         out.append(new)
     infs = []
-    for tense, form, note in template_infs:
+    for tense, voice, form, note in template_infs:
+        if voice == "passive":
+            if tense == "present":
+                f = accent_form(st["present"] + "εσθαι")
+                n = f"to be {english['pp']}, to be being {english['pp']} (progressive/repeated aspect)"
+            elif tense == "aorist":
+                f = accent_form(st["aorist_pass"] + "ηναι", fixed="penult")
+                n = f"to be {english['pp']} (simple aspect); the syllable before -ναι is always accented"
+            else:
+                f = perf_pass_inf
+                n = f"to have been {english['pp']} (completed aspect); always accented on the penult"
+            infs.append((tense, voice, f, n))
+            continue
         if tense == "present":
             f = accent_form(st["present"] + "ειν")
             n = f"to {english['base']}, to be {english['ing']} (progressive/repeated aspect)"
@@ -157,8 +221,83 @@ def conjugate(parts, template, template_infs, english):
         else:
             f = accent_form(st["perfect"] + "έναι", fixed="penult")
             n = f"to have {english['pp']} (completed aspect); always accented on the penult"
-        infs.append((tense, f, n))
+        infs.append((tense, voice, f, n))
     return out, infs
+
+
+def passive_table(v, tense, mood, st, lemma, english, theta, pp_redup, perf_pass, plup_pass):
+    sign = None
+    if tense in ("perfect", "pluperfect"):
+        forms = perf_pass if tense == "perfect" else plup_pass
+        stem = st["perfect_pass"] if tense == "perfect" else augment(st["perfect_pass"])
+        prefix = pp_redup if tense == "perfect" else "ἐ" + pp_redup
+        # the stem shown is Principal Part V minus -μαι, before any consonant change
+        endings = [f"-{e}" if f != "—" else "—" for f, e in zip(forms, ("μαι", "σαι", "ται", "μεθα", "σθε", "νται")
+                                                                  if tense == "perfect" else ("μην", "σο", "το", "μεθα", "σθε", "ντο"))]
+        endings = consonant_endings(forms, stem, endings)
+    else:
+        if tense in ("present", "imperfect"):
+            stem, prefix = (st["present"], None) if tense == "present" else (augment(st["present"]), "ἐ")
+        elif tense == "future":
+            stem, prefix = st["aorist_pass"] + "ησ", None
+            sign = (theta or "") + "ησ"
+        elif tense == "aorist":
+            stem, prefix = (st["aorist_pass_aug"], "ἐ") if mood == "indicative" else (st["aorist_pass"], None)
+            sign = theta
+        else:
+            raise ValueError(tense)
+        forms = []
+        for end in v["endings"]:
+            alts = [stem + e.strip().lstrip("-") for e in end.split(" / ")]
+            if v.get("accent") == "ending":   # the ending carries a fixed accent
+                forms.append(" / ".join(nfc(a) for a in alts))
+            else:
+                forms.append(" / ".join(accent_form(a, optative=(mood == "optative")) for a in alts))
+        endings = v["endings"]
+    new = dict(v, lemma=lemma, forms=forms, endings=endings, prefix=prefix, sign=sign,
+               stem=re.sub(r"^\S+", nfc(stem) + "-", v["stem"], count=1))
+    if v.get("trans"):
+        new["trans"] = [t if f != "—" else "compound form (H&Q Appendix)" for t, f in zip(passive_trans(tense, english), forms)]
+    return new
+
+
+def consonant_endings(forms, stem, endings):
+    """For consonant stems, show the changed consonant cluster with the ending (γέγρα|ψαι)."""
+    bare = lambda x: "".join(c for c in nfd(x) if not unicodedata.combining(c))
+    out = []
+    for f, e in zip(forms, endings):
+        if f == "—":
+            out.append("—")
+            continue
+        b, sb = bare(f), bare(stem)
+        k = 0   # length of the common prefix of form and stem, ignoring accents
+        while k < min(len(b), len(sb)) and b[k] == sb[k]:
+            k += 1
+        out.append("-" + nfc(b[k:]) if b[k:] != e.lstrip("-") else e)
+    return out
+
+
+def passive_trans(tense, e):
+    pp = e["pp"]
+    persons = ["I", "you (sg.)", "he/she/it", "we", "you (pl.)", "they"]
+    be_now = ["am", "are", "is", "are", "are", "are"]
+    be_past = ["was", "were", "was", "were", "were", "were"]
+    have = ["have", "have", "has", "have", "have", "have"]
+    out = []
+    for i, p in enumerate(persons):
+        if tense == "present":
+            out.append(f"{p} {be_now[i]} being {pp}, {be_now[i]} {pp}")
+        elif tense == "imperfect":
+            out.append(f"{p} {be_past[i]} being {pp}, used to be {pp}")
+        elif tense == "future":
+            out.append(f"{p} {'shall' if i in (0, 3) else 'will'} be {pp}")
+        elif tense == "aorist":
+            out.append(f"{p} {be_past[i]} {pp}")
+        elif tense == "perfect":
+            out.append(f"{p} {have[i]} been {pp}")
+        elif tense == "pluperfect":
+            out.append(f"{p} had been {pp}")
+    return out
 
 
 def english_trans(tense, e):

@@ -1,8 +1,8 @@
 # Ancient Greek flashcards
 
-Anki decks and a browser study app for introductory Ancient Greek: noun and article paradigms, the παιδεύω indicative active, and vocabulary. Every Greek form has a synthesized audio clip.
+Anki decks and a browser study app for introductory Ancient Greek: noun, article and adjective paradigms, παιδεύω in the active and passive (every tense and mood through Hansen & Quinn Unit 5), and vocabulary. Every Greek form has a synthesized audio clip.
 
-- **Study app:** https://reedharder.github.io/greek-flashcards/ (spaced repetition with audio; progress is saved in your browser). Each week also has a review sheet: the paradigm tables with endings highlighted (augment and tense sign σ marked), tap-to-hear forms, an optional hide-forms self-test, and the vocabulary list.
+- **Study app:** https://reedharder.github.io/greek-flashcards/ (spaced repetition with audio; progress is saved in your browser). Each week also has a review sheet: the paradigm tables with endings highlighted (augment, reduplication and the tense signs σ, κ, θ marked), tap-to-hear forms, an optional hide-forms self-test, and the vocabulary list.
 - **Anki decks:** [`docs/anki/`](docs/anki/). `Greek_All_Weeks.apkg` imports everything at once.
 
 Paradigms follow Mastronarde, *Introduction to Attic Greek* (nouns, article) and Hansen & Quinn, *Greek: An Intensive Course* (verb); vocabulary cards cite their textbook list. Audio comes in two female voices, switchable in the app:

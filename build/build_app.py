@@ -3,6 +3,7 @@
 Outputs:
   app/index.html             standalone page (open locally in a browser)
   app/artifact.html          same page without the document skeleton, for publishing
+  app/audio_<voice>_<i>.mp3  the Claude build's audio packs (published beside artifact.html)
   docs/                      GitHub Pages site: the app plus downloadable .apkg files
 """
 import json
@@ -47,16 +48,24 @@ voices = data["voices"]
 # The Claude artifact can't serve hundreds of loose files and must stay under 16 MB, so each voice's clips are
 # concatenated into one mp3 published beside the page (app/audio_<voice>.mp3) with a byte index embedded in the
 # page; the other builds link to the individual mp3 files.
-pack_index = {}
+# Each pack is then cut into parts under the per-file limit (audio_<voice>_<i>.mp3); the page joins them again.
+PART_BYTES = 12 * 1024 * 1024
+pack_index, pack_parts = {}, {}
+for fn in os.listdir(os.path.join(ROOT, "app")):
+    if fn.startswith("audio_") and fn.endswith(".mp3"):
+        os.remove(os.path.join(ROOT, "app", fn))
 for v in voices:
-    offset, index = 0, {}
-    with open(os.path.join(ROOT, "app", f"audio_{v}.mp3"), "wb") as pack:
-        for k in used:
-            clip = open(os.path.join(MEDIA, f"{v}_{k}.mp3"), "rb").read()
-            pack.write(clip)
-            index[k] = [offset, len(clip)]
-            offset += len(clip)
+    offset, index, blob = 0, {}, bytearray()
+    for k in used:
+        clip = open(os.path.join(MEDIA, f"{v}_{k}.mp3"), "rb").read()
+        blob += clip
+        index[k] = [offset, len(clip)]
+        offset += len(clip)
     pack_index[v] = index
+    parts = [blob[i:i + PART_BYTES] for i in range(0, len(blob), PART_BYTES)]
+    for i, part in enumerate(parts):
+        open(os.path.join(ROOT, "app", f"audio_{v}_{i}.mp3"), "wb").write(part)
+    pack_parts[v] = len(parts)
 
 
 def js(obj):
@@ -70,7 +79,8 @@ public_page = tpl.replace("__DATA__", js(data)).replace("__SUBTITLE__", "Ancient
 
 
 def with_audio(p, base):
-    return p.replace("__AUDIO__", "{}" if base else js(pack_index)).replace("__AUDIOBASE__", base)
+    parts = "{}" if base else js(pack_parts).replace('"', '\\"')
+    return p.replace("__AUDIO__", "{}" if base else js(pack_index)).replace("__AUDIOPARTS__", parts).replace("__AUDIOBASE__", base)
 
 
 def standalone(body):
@@ -100,4 +110,5 @@ for fn in os.listdir(os.path.join(ROOT, "anki")):
         shutil.copyfile(os.path.join(ROOT, "anki", fn), os.path.join(site, "anki", fn))
 
 print("artifact bytes", len(artifact.encode()), "clips per voice", len(used), "voices", voices,
-      "packs", {v: os.path.getsize(os.path.join(ROOT, "app", f"audio_{v}.mp3")) for v in voices})
+      "pack parts", {v: [os.path.getsize(os.path.join(ROOT, "app", f"audio_{v}_{i}.mp3")) for i in range(pack_parts[v])]
+                     for v in voices})
